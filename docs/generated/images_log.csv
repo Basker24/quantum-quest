@@ -238,3 +238,16 @@ id,time,kind,model,quality,size,status,file,refs,tokens,input_tokens,output_toke
 П1-01,2026-11-29T11:32:26,scene,gpt-image-2,medium,1536x1024,ok,game/img/П1-01.jpg,,1763,391,1372
 П1-02,2026-11-29T11:32:57,scene,gpt-image-2,medium,1536x1024,ok,game/img/П1-02.jpg,,1747,375,1372
 П2-01,2026-11-29T11:33:26,scene,gpt-image-2,medium,1536x1024,ok,game/img/П2-01.jpg,,1721,349,1372
+⊣К-01,2026-11-29T11:48:31,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-01.jpg,,1831,459,1372
+⊣К-04,2026-11-29T11:49:04,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-04.jpg,,1816,444,1372
+⊣К-07,2026-11-29T11:49:35,scene,gpt-image-2,medium,1536x1024,"error: HTTP 400: Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID req_d7172a2a29ca400e9dfdbe0d70068e10. safety_violations=[self-harm].",game/img/⊣К-07.jpg,,,,
+⊣К-08,2026-11-29T11:50:01,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-08.jpg,,1808,436,1372
+⊣К-10,2026-11-29T11:50:32,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-10.jpg,,1824,452,1372
+⊣К-11,2026-11-29T11:51:04,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-11.jpg,,1822,450,1372
+⊣К-12,2026-11-29T11:51:34,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-12.jpg,,1862,490,1372
+⊣К-14,2026-11-29T11:52:08,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-14.jpg,,1785,413,1372
+П1-01,2026-11-29T11:52:41,scene,gpt-image-2,medium,1536x1024,ok,game/img/П1-01.jpg,,1849,477,1372
+П1-02,2026-11-29T11:53:14,scene,gpt-image-2,medium,1536x1024,ok,game/img/П1-02.jpg,,1833,461,1372
+П1-01,2026-11-29T11:54:23,scene,gpt-image-2,medium,1536x1024,ok,game/img/П1-01.jpg,,1875,503,1372
+⊣К-07,2026-11-29T11:54:54,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-07.jpg,,1836,464,1372
+⊣К-01,2026-11-29T11:55:25,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-01.jpg,,1857,485,1372

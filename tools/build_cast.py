@@ -293,7 +293,7 @@ def hands_note(age):
 
 
 SCAR_RULE = ("the scar is ONLY on the inner side of the RIGHT palm, one straight line from the base of the thumb to the wrist; "
-             "the left hand and the back of either hand have no scars, cuts, scratches or blood; if the right palm is not visible, no scar is visible")
+             "the left hand and the back of either hand have no scars, cuts, scratches or blood; if the right palm is not visible, no scar is visible; the scar is old, thin and pale, never red; the scarred right arm enters the frame from the lower RIGHT edge")
 
 
 def label(cid, age):
