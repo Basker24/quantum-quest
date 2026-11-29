@@ -1,0 +1,275 @@
+<title>Схема жизни: эскизы</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Mono&family=Marck+Script&display=swap">
+<style>
+/* Раскладка: три эскиза одного куска схемы (развилка 2016) рядом, под ними общие детали и вывод. Тёмная палитра игры. */
+:root {
+  --bg: #0d0d0f;
+  --card: #151517;
+  --ink: #e9e4da;
+  --dim: #8d877c;
+  --line: #2a2826;
+  --accent: #d9a441;   /* натриевый фонарь */
+  --water: #4f7a78;    /* выцветшая Томь */
+  --blood: #b2463a;
+  --paper: #efe9dc;
+  --paper-ink: #2c2a26;
+  --serif: "PT Serif", Georgia, serif;
+  --mono: "PT Mono", ui-monospace, Menlo, monospace;
+  --hand: "Marck Script", "Segoe Script", cursive;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--serif); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 8px; text-wrap: balance; }
+.lead { color: var(--dim); max-width: 66ch; margin: 0 0 32px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+.v { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.v header { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.v h2 { margin: 0; font-size: 22px; }
+.tag { font-family: var(--mono); font-size: 12px; color: var(--dim); letter-spacing: .04em; }
+.v.rec { border-color: color-mix(in srgb, var(--water) 70%, var(--line)); }
+.v.rec .tag { color: #8fc0bc; }
+.v svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.v p { margin: 0; font-size: 15px; }
+.v ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--dim); display: grid; gap: 4px; }
+.v ul b { color: var(--ink); font-weight: 400; }
+section.more { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+section.more h3 { margin: 0 0 10px; font-size: 20px; }
+section.more ol, section.more ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 62ch; }
+.verdict { border-left: 3px solid var(--water); padding: 4px 0 4px 16px; }
+.verdict p { margin: 0 0 10px; max-width: 62ch; }
+.mono { font-family: var(--mono); font-size: 13px; color: var(--dim); }
+
+/* анимации эскизов */
+.flow { animation: flow 5s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -72; } }
+.bob { animation: bob 3.2s ease-in-out infinite; transform-box: fill-box; }
+@keyframes bob { 50% { transform: translateY(3px); } }
+.glow { animation: glow 2.6s ease-in-out infinite; }
+@keyframes glow { 50% { opacity: .55; } }
+.drift { animation: drift 18s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translateX(-14px); } }
+@media (prefers-reduced-motion: reduce) { .flow, .bob, .glow, .drift { animation: none; } }
+</style>
+
+<div class="wrap">
+  <h1>Как оформить «Мою жизнь»</h1>
+  <p class="lead">Один и тот же кусок схемы в трёх нарядах: 2016 год, «Протокол» → «Двенадцать минут» → развилка на «Эталон» и «Сорок два». Прожиты «Протокол», «Двенадцать минут», «Эталон», «Оракул»; герой стоит в «Двенадцати минутах»; у этой сцены одна смерть уже в Журнале, вторая ещё нет. Правая ветка не прожита.</p>
+
+  <div class="grid">
+
+    <!-- ===================== 1. РУСЛО ===================== -->
+    <article class="v rec">
+      <header><h2>1. Русло</h2><span class="tag">мой фаворит</span></header>
+      <svg viewBox="0 0 520 500" role="img" aria-label="Эскиз: схема как русло реки">
+        <defs>
+          <linearGradient id="r-bank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17150f"/><stop offset="1" stop-color="#101412"/></linearGradient>
+          <radialGradient id="r-pool"><stop offset="0" stop-color="#6f9c99"/><stop offset=".55" stop-color="#3d6462"/><stop offset="1" stop-color="#22393a"/></radialGradient>
+          <radialGradient id="r-mud"><stop offset="0" stop-color="#3a3328"/><stop offset="1" stop-color="#28231b"/></radialGradient>
+          <filter id="r-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+        </defs>
+        <rect width="520" height="500" fill="url(#r-bank)"/>
+        <!-- вешки лет -->
+        <g font-family="PT Mono, monospace" font-size="12" fill="#8d877c">
+          <g transform="translate(30,40)"><rect width="5" height="40" fill="#e9e4da"/><rect y="8" width="5" height="8" fill="#2a2826"/><rect y="24" width="5" height="8" fill="#2a2826"/><text x="12" y="14">2016</text></g>
+          <g transform="translate(30,392)"><rect width="5" height="40" fill="#e9e4da"/><rect y="8" width="5" height="8" fill="#2a2826"/><rect y="24" width="5" height="8" fill="#2a2826"/><text x="12" y="14">2017</text></g>
+        </g>
+        <!-- сухие протоки (не прожито) -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M260 170 C260 240 390 230 390 300 L390 420 L390 510" stroke="#2b261e" stroke-width="22"/>
+          <path d="M262 172 C262 240 392 232 392 300 L392 420 L392 510" stroke="#4a4236" stroke-width="1.2" stroke-dasharray="3 9"/>
+          <path d="M257 176 C257 244 386 236 386 304 L386 420 L386 510" stroke="#3e372c" stroke-width="1" stroke-dasharray="6 11"/>
+        </g>
+        <!-- живая вода (прожито) -->
+        <g fill="none" stroke-linecap="round">
+          <path id="r-wet" d="M260 -10 L260 170 C260 240 130 230 130 300 L130 510" stroke="#1b2a2a" stroke-width="28"/>
+          <path d="M260 -10 L260 170 C260 240 130 230 130 300 L130 510" stroke="#2c4b4b" stroke-width="16"/>
+          <path class="flow" d="M260 -10 L260 170 C260 240 130 230 130 300 L130 510" stroke="#7fb0ac" stroke-width="2" stroke-dasharray="14 22" opacity=".7"/>
+        </g>
+        <!-- плёсы = сцены -->
+        <g font-family="PT Serif, serif" fill="#e9e4da">
+          <ellipse cx="260" cy="60" rx="36" ry="16" fill="url(#r-pool)"/>
+          <text x="306" y="58" font-size="15">Протокол</text><text x="306" y="75" font-family="PT Mono, monospace" font-size="11" fill="#8d877c">2016 · мне 27</text>
+
+          <ellipse cx="260" cy="170" rx="40" ry="18" fill="url(#r-pool)"/>
+          <text x="310" y="168" font-size="15">Двенадцать минут</text><text x="310" y="185" font-family="PT Mono, monospace" font-size="11" fill="#8d877c">2016 · мне 27</text>
+
+          <ellipse cx="130" cy="300" rx="36" ry="16" fill="url(#r-pool)"/>
+          <text x="176" y="298" font-size="15">Эталон</text><text x="176" y="315" font-family="PT Mono, monospace" font-size="11" fill="#8d877c">2016 · мне 27</text>
+
+          <ellipse cx="130" cy="420" rx="36" ry="16" fill="url(#r-pool)"/>
+          <text x="176" y="418" font-size="15">Оракул</text><text x="176" y="435" font-family="PT Mono, monospace" font-size="11" fill="#8d877c">2017 · мне 28</text>
+
+          <!-- сухие плёсы -->
+          <ellipse cx="390" cy="300" rx="32" ry="14" fill="url(#r-mud)" stroke="#4a4236" stroke-dasharray="2 5"/>
+          <text x="390" y="305" text-anchor="middle" font-size="15" fill="#6d6455">?</text>
+          <ellipse cx="390" cy="420" rx="32" ry="14" fill="url(#r-mud)" stroke="#4a4236" stroke-dasharray="2 5"/>
+          <text x="390" y="425" text-anchor="middle" font-size="15" fill="#6d6455">?</text>
+        </g>
+        <!-- омуты = смерти -->
+        <g fill="none" stroke-width="1.6">
+          <g transform="translate(196,150)"><path d="M-10 0 a10 10 0 1 1 20 0 a8 8 0 1 1 -16 0 a6 6 0 1 1 12 0 a4 4 0 1 1 -8 0 a2 2 0 1 1 4 0" stroke="#b2463a"/><text x="-26" y="5" font-size="13" fill="#b2463a" stroke="none" font-family="PT Serif, serif">✝</text></g>
+          <g transform="translate(200,198)" opacity=".55"><path d="M-8 0 a8 8 0 1 1 16 0 a6 6 0 1 1 -12 0 a4 4 0 1 1 8 0 a2 2 0 1 1 -4 0" stroke="#6d6455"/><text x="-24" y="5" font-size="12" fill="#6d6455" stroke="none" font-family="PT Serif, serif">?</text></g>
+        </g>
+        <!-- поплавок «я здесь» -->
+        <g class="bob" transform="translate(0,0)">
+          <line x1="268" y1="136" x2="268" y2="166" stroke="#e9e4da" stroke-width="1"/>
+          <ellipse cx="268" cy="150" rx="5" ry="9" fill="#e9e4da"/>
+          <path d="M263 150 a5 9 0 0 1 10 0 Z" transform="rotate(180 268 150)" fill="#b2463a"/>
+        </g>
+        <!-- утренний туман над сухой веткой -->
+        <g class="drift" filter="url(#r-blur)" fill="#8fa6bd" opacity=".16">
+          <ellipse cx="420" cy="320" rx="90" ry="34"/><ellipse cx="380" cy="440" rx="110" ry="40"/><ellipse cx="470" cy="230" rx="70" ry="26"/>
+        </g>
+      </svg>
+      <p>Пролог называется «Сухое русло», и это уже готовая метафора. В начале вся схема — пересохшие протоки. Каждая прожитая сцена пускает туда воду: русло наполняется к концу игры.</p>
+      <ul>
+        <li><b>Сцена</b>: плёс, лужица воды. Непрожитая сцена: потрескавшийся ил с «?».</li>
+        <li><b>Текущая жизнь</b>: вода течёт, штрихи бегут вниз. Прошлые жизни: стоячая вода, без бликов.</li>
+        <li><b>Смерть</b>: омут сбоку от протоки; если она уже в Журнале, омут красный и рядом ✝.</li>
+        <li><b>«Я здесь»</b>: поплавок покачивается на плёсе.</li>
+        <li><b>Годы</b>: полосатые речные вешки слева. <b>Финал</b>: заводь, тупик: старица, протока без выхода.</li>
+        <li>Нынешний туман остаётся как есть: это утренний туман над рекой.</li>
+      </ul>
+    </article>
+
+    <!-- ===================== 2. ТЕТРАДЬ ===================== -->
+    <article class="v">
+      <header><h2>2. Тетрадь деда</h2><span class="tag">тёплый, рукописный</span></header>
+      <svg viewBox="0 0 520 500" role="img" aria-label="Эскиз: схема карандашом в тетради в клетку">
+        <defs>
+          <pattern id="t-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0 L0 0 0 20" fill="none" stroke="rgba(70,110,160,.22)" stroke-width="1"/></pattern>
+          <filter id="t-pencil"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+          <filter id="t-erase" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <rect width="520" height="500" fill="#efe9dc"/>
+        <rect width="520" height="500" fill="url(#t-grid)"/>
+        <line x1="62" y1="0" x2="62" y2="500" stroke="rgba(178,70,58,.45)" stroke-width="1.2"/>
+        <g font-family="Marck Script, cursive" fill="#3d3a35">
+          <text x="10" y="66" font-size="18">2016</text>
+          <text x="10" y="426" font-size="18">2017</text>
+        </g>
+        <!-- линии карандашом -->
+        <g fill="none" stroke="#3d3a35" stroke-linecap="round" filter="url(#t-pencil)" opacity=".85">
+          <path d="M260 0 L260 44" stroke-width="1.3"/>
+          <path d="M260 78 L261 150" stroke-width="1.3"/><path d="M262 78 L262 150" stroke-width=".7" opacity=".6"/>
+          <path d="M240 196 C230 240 150 240 140 282" stroke-width="1.3"/><path d="M243 196 C232 242 153 242 142 282" stroke-width=".6" opacity=".6"/>
+          <path d="M140 318 L140 402" stroke-width="1.3"/>
+          <path d="M140 438 L140 500" stroke-width="1.3"/>
+          <!-- к непрожитому: обрыв и многоточие -->
+          <path d="M282 196 C296 222 318 232 334 244" stroke-width="1.2"/>
+        </g>
+        <text x="338" y="254" font-family="Marck Script, cursive" font-size="20" fill="#7a7468">…</text>
+        <!-- сцены -->
+        <g font-family="Marck Script, cursive" fill="#2c2a26" text-anchor="middle">
+          <g filter="url(#t-pencil)" fill="none" stroke="#3d3a35" stroke-width="1.2">
+            <rect x="196" y="40" width="128" height="40" rx="4"/>
+            <rect x="166" y="148" width="188" height="50" rx="4"/>
+            <rect x="84" y="280" width="112" height="40" rx="4"/>
+            <rect x="84" y="400" width="112" height="40" rx="4"/>
+          </g>
+          <text x="260" y="67" font-size="21">Протокол</text>
+          <text x="260" y="172" font-size="19">Двенадцать минут</text>
+          <text x="140" y="307" font-size="21">Эталон</text>
+          <text x="140" y="427" font-size="21">Оракул</text>
+          <!-- буквы выборов: В выбрана, Б — смерть -->
+          <g font-size="15" fill="#3d3a35"><text x="226" y="192">А</text><text x="248" y="192">Б</text><text x="270" y="192">В</text><text x="292" y="192">Г</text></g>
+        </g>
+        <path d="M242 186 L256 190" stroke="#b2463a" stroke-width="1.6" filter="url(#t-pencil)"/>
+        <ellipse cx="270" cy="187" rx="9" ry="9" fill="none" stroke="#2a4f9a" stroke-width="1.3" filter="url(#t-pencil)"/>
+        <!-- «я здесь» синей ручкой -->
+        <g filter="url(#t-pencil)" fill="none" stroke="#2a4f9a" stroke-width="1.4">
+          <ellipse cx="260" cy="173" rx="94" ry="34" transform="rotate(-3 260 173)"/>
+          <ellipse cx="261" cy="174" rx="98" ry="31" transform="rotate(2 261 174)" opacity=".6"/>
+          <path d="M420 120 C392 128 372 140 356 156"/><path d="M356 156 l3 -10 M356 156 l10 -3"/>
+        </g>
+        <text x="424" y="120" font-family="Marck Script, cursive" font-size="20" fill="#2a4f9a">я здесь</text>
+        <!-- смерть красным карандашом + ремарка на полях -->
+        <g filter="url(#t-pencil)" stroke="#b2463a" stroke-width="1.8" fill="none"><path d="M362 186 L362 214 M352 196 L372 196"/></g>
+        <text x="380" y="210" font-family="Marck Script, cursive" font-size="16" fill="#b2463a">было. помню</text>
+        <!-- стёртое: непрожитая ветка -->
+        <g filter="url(#t-erase)" fill="#f7f3ea" opacity=".9"><ellipse cx="390" cy="310" rx="70" ry="30"/><ellipse cx="400" cy="430" rx="80" ry="34"/></g>
+        <g font-family="Marck Script, cursive" fill="#b3ab9b" font-size="22"><text x="384" y="318">?</text><text x="394" y="438">?</text></g>
+        <g fill="#cfc6b4"><circle cx="440" cy="330" r="1.4"/><circle cx="446" cy="326" r="1"/><circle cx="352" cy="452" r="1.2"/></g>
+      </svg>
+      <p>Схема как разворот тетради, в которой старик пытается вспомнить свои жизни. Подходит к письму деда и рукописному шрифту, которые в игре уже есть.</p>
+      <ul>
+        <li><b>Сцена</b>: подпись от руки в карандашной рамке. Непрожитая: стёртое ластиком пятно с бледным «?».</li>
+        <li><b>Выборы</b>: буквы А Б В Г. Сделанный выбор обведён ручкой, смертельный зачёркнут красным.</li>
+        <li><b>Смерть</b>: крестик красным карандашом и короткая ремарка старика на полях.</li>
+        <li><b>«Я здесь»</b>: обведено синей ручкой, стрелка с подписью.</li>
+        <li>Минус: светлый лист посреди тёмной игры. Минус: на 163 сценах рукописные подписи читаются хуже.</li>
+      </ul>
+    </article>
+
+    <!-- ===================== 3. ПЛАСТ ===================== -->
+    <article class="v">
+      <header><h2>3. Пласт</h2><span class="tag">кузбасский разрез</span></header>
+      <svg viewBox="0 0 520 500" role="img" aria-label="Эскиз: схема как геологический разрез с выработками">
+        <defs>
+          <pattern id="p-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="10" stroke="#3a332b" stroke-width="1"/></pattern>
+          <pattern id="p-dots" width="14" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#4a4136"/><circle cx="10" cy="9" r=".8" fill="#4a4136"/></pattern>
+          <radialGradient id="p-lamp"><stop offset="0" stop-color="#d9a441" stop-opacity=".55"/><stop offset=".5" stop-color="#d9a441" stop-opacity=".12"/><stop offset="1" stop-color="#d9a441" stop-opacity="0"/></radialGradient>
+          <linearGradient id="p-coal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0a09"/><stop offset=".45" stop-color="#26241f"/><stop offset="1" stop-color="#0b0a09"/></linearGradient>
+        </defs>
+        <rect width="520" height="356" fill="#26221d"/><rect width="520" height="356" fill="url(#p-hatch)"/>
+        <rect y="356" width="520" height="22" fill="url(#p-coal)"/>
+        <rect y="378" width="520" height="122" fill="#2e2923"/><rect y="378" width="520" height="122" fill="url(#p-dots)"/>
+        <g font-family="PT Mono, monospace" font-size="12" fill="#a49a8a"><text x="14" y="24">2016</text><text x="14" y="398">2017</text></g>
+        <!-- плановая (маркшейдерская) разметка непрожитого -->
+        <path d="M260 170 C260 240 390 230 390 300 L390 500" fill="none" stroke="#6b604f" stroke-width="1.2" stroke-dasharray="4 6"/>
+        <!-- выработки (прожито) с крепью -->
+        <g fill="none">
+          <path d="M260 0 L260 170 C260 240 130 230 130 300 L130 500" stroke="#0e0d0c" stroke-width="22"/>
+          <path d="M260 0 L260 170 C260 240 130 230 130 300 L130 500" stroke="#7a6548" stroke-width="26" stroke-dasharray="2 14" opacity=".7"/>
+        </g>
+        <!-- лампы = сцены -->
+        <g font-family="PT Serif, serif" fill="#e9e4da">
+          <circle cx="260" cy="60" r="40" fill="url(#p-lamp)"/><circle cx="260" cy="60" r="5" fill="#d9a441"/>
+          <text x="282" y="58" font-size="15">Протокол</text><text x="282" y="75" font-family="PT Mono, monospace" font-size="11" fill="#a49a8a">2016 · мне 27</text>
+          <circle class="glow" cx="260" cy="170" r="62" fill="url(#p-lamp)"/><circle cx="260" cy="170" r="7" fill="#f2c66a"/>
+          <text x="284" y="168" font-size="15">Двенадцать минут</text><text x="284" y="185" font-family="PT Mono, monospace" font-size="11" fill="#d9a441">я здесь</text>
+          <circle cx="130" cy="300" r="40" fill="url(#p-lamp)" opacity=".7"/><circle cx="130" cy="300" r="5" fill="#b98c3a"/>
+          <text x="152" y="298" font-size="15">Эталон</text><text x="152" y="315" font-family="PT Mono, monospace" font-size="11" fill="#a49a8a">2016 · мне 27</text>
+          <circle cx="130" cy="420" r="40" fill="url(#p-lamp)" opacity=".7"/><circle cx="130" cy="420" r="5" fill="#b98c3a"/>
+          <text x="152" y="418" font-size="15">Оракул</text><text x="152" y="435" font-family="PT Mono, monospace" font-size="11" fill="#a49a8a">2017 · мне 28</text>
+          <!-- нетронутая порода -->
+          <g fill="none" stroke="#6b604f" stroke-dasharray="3 4"><rect x="372" y="288" width="36" height="24" rx="2"/><rect x="372" y="408" width="36" height="24" rx="2"/></g>
+          <text x="390" y="305" text-anchor="middle" font-size="14" fill="#7d7262">?</text>
+          <text x="390" y="425" text-anchor="middle" font-size="14" fill="#7d7262">?</text>
+        </g>
+        <!-- обвалы = смерти -->
+        <g transform="translate(206,150)"><path d="M-16 10 L-11 -2 L-5 2 L0 -8 L6 0 L11 -4 L16 10 Z" fill="#141210" stroke="#b2463a" stroke-width="1.3"/><text x="-1" y="8" text-anchor="middle" font-size="11" fill="#b2463a">✝</text><line x1="16" y1="6" x2="38" y2="16" stroke="#0e0d0c" stroke-width="6"/></g>
+        <g transform="translate(212,198)" opacity=".6"><path d="M-14 9 L-9 -1 L-4 3 L1 -6 L6 1 L10 -2 L14 9 Z" fill="#1a1714" stroke="#6b604f" stroke-width="1" stroke-dasharray="2 3"/><text x="0" y="7" text-anchor="middle" font-size="10" fill="#7d7262">?</text></g>
+      </svg>
+      <p>Время идёт вниз, как в разрезе угольного пласта. Каждый год лежит своим слоем породы, а между эпохами проходит угольный пласт. Жизни здесь — выработки, которые герой пробивает в породе.</p>
+      <ul>
+        <li><b>Сцена</b>: шахтёрская лампа. Текущая сцена светит ярче и пульсирует.</li>
+        <li><b>Непрожитое</b>: только маркшейдерская разметка пунктиром, порода ещё не тронута. Тумана здесь нет вообще.</li>
+        <li><b>Смерть</b>: обвал в боковом штреке.</li>
+        <li>Плюс: это самый «кузбасский» вариант. Минус: тяжёлый и мрачный, и он спорит с водой, вокруг которой построена игра (заводь, коряга, Томь).</li>
+      </ul>
+    </article>
+  </div>
+
+  <section class="more">
+    <div>
+      <h3>Что пригодится в любом варианте</h3>
+      <ol>
+        <li><b>Момент открытия.</b> Когда игрок впервые попадает в сцену, на схеме это происходит заметно: вода затекает в протоку, карандаш дорисовывает линию, проходка вгрызается в породу. Сейчас сцена просто появляется из тумана.</li>
+        <li><b>Светится только текущая жизнь.</b> Прошлые жизни видны, но спокойные. Так «эта жизнь» читается без жёлтой легенды.</li>
+        <li><b>Годы видны без цифр.</b> Вешки, поля тетради или слои породы показывают смену эпох, даже когда схема отдалена.</li>
+        <li><b>Мини-карта в том же стиле.</b> В «Русле» она становится маленькой картой реки.</li>
+        <li><b>Не мигать.</b> Анимацию держать слоями-картинками, как уже сделано с туманом (v2.9), и двигать только CSS: штрихи и transform.</li>
+      </ol>
+    </div>
+    <div class="verdict">
+      <h3>Что бы я выбрал</h3>
+      <p><b>Русло.</b> Игра начинается с сухого русла, и схема может закончиться полной рекой. Получается прогресс, который видно без цифр: «я наполнил реку». Канон уже на этом стоит (заводь, коряга, Томь), токен <span class="mono">--water</span> уже есть, а туман ложится сверху без переделки.</p>
+      <p>Тетрадь деда я бы оставил для отдельного экрана: например, для «Детства одним листом» или для вида схемы «на печать». Пласт можно взять кусочком: угольная прослойка вместо разделителя эпох между стволом и жизнями.</p>
+      <p class="mono">Объём работы для «Русла»: новые defs и стили в renderFlow, рёбра рисуются двумя штрихами (берег и вода), узлы превращаются в плёсы, у смертей новая форма. Раскладку flowLayout и данные трогать не надо.</p>
+    </div>
+  </section>
+</div>
