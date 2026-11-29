@@ -280,8 +280,8 @@ EXTRA = {
     "В7-11": "the man raising the tuning fork in the choir photo wears horn-rimmed glasses",
 }
 
-HANDS_RE = re.compile(r"\bpalm\b|\b(old man's|man's|a boy's|scarred old|hands? (with|holding|in)|his hands)\b[^,]*\bhands?\b|\bhands? (with|holding)\b", re.I)
-NO_SCAR_RE = re.compile(r"glove|mitten|scar|bandage", re.I)
+HANDS_RE = re.compile(r"\bpalm\b|\bfingers?\b|\bwrists?\b|\bwrinkled hands\b|\b(old man's|man's|a boy's|scarred old|hands? (with|holding|in)|his hands)\b[^,]*\bhands?\b|\bhands? (with|holding)\b", re.I)
+NO_SCAR_RE = re.compile(r"glove|mitten|bandage", re.I)  # «scarred hand» в промпте НЕ отменяет точное описание шрама (28.11: без него модель рисовала шрам где попало)
 
 
 def hands_note(age):
@@ -290,6 +290,10 @@ def hands_note(age):
     if age < 60:
         return "the narrator's own right palm has a long pale scar from the base of the thumb to the wrist"
     return "the narrator's own old wrinkled right hand has a long pale scar from the base of the thumb to the wrist"
+
+
+SCAR_RULE = ("the scar is ONLY on the inner side of the RIGHT palm, one straight line from the base of the thumb to the wrist; "
+             "the left hand and the back of either hand have no scars, cuts, scratches or blood; if the right palm is not visible, no scar is visible")
 
 
 def label(cid, age):
@@ -369,7 +373,7 @@ def main():
         sc = G["scenes"].get(sid, {})
         sage = int(sc.get("age") or 30)
         if HANDS_RE.search(base) and not NO_SCAR_RE.search(base):
-            bits.append(hands_note(sage))
+            bits.append(hands_note(sage) + "; " + SCAR_RULE)
         if sage < 16 and HANDS_RE.search(base):
             # без подсказки модель рисует детям взрослые руки; руки — только если сцена их называет (решение автора 06.11.2026)
             bits.append(f"the narrator's hand is the small smooth hand of a {sage}-year-old child, not an adult's")
