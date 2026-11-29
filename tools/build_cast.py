@@ -281,7 +281,7 @@ EXTRA = {
 }
 
 HANDS_RE = re.compile(r"\bpalm\b|\bfingers?\b|\bwrists?\b|\bwrinkled hands\b|\b(old man's|man's|a boy's|scarred old|hands? (with|holding|in)|his hands)\b[^,]*\bhands?\b|\bhands? (with|holding)\b", re.I)
-NO_SCAR_RE = re.compile(r"glove|mitten|bandage", re.I)  # «scarred hand» в промпте НЕ отменяет точное описание шрама (28.11: без него модель рисовала шрам где попало)
+NO_SCAR_RE = re.compile(r"glove|mitten|bandage|LEFT (hand|index)|no hands", re.I)  # «scarred hand» в промпте НЕ отменяет точное описание шрама (28.11: без него модель рисовала шрам где попало)
 
 
 def hands_note(age):
