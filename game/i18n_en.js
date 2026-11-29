@@ -46,7 +46,7 @@
     "панамка": "the sun hat", "тельняшка": "the striped shirt", "часы": "the watch", "настольная лампа": "the desk lamp", "камертон": "the tuning fork",
     "окно": "the window", "шахтёрская лампа": "the miner's lamp", "письмо «Коле»": "the letter \"For Kolya\"",
     "поплавок": "a fishing float", "очки для чтения": "reading glasses", "сухая гвоздика": "a dried carnation", "пробка от «Жигулёвского»": "a Zhigulevskoye bottle cap",
-    "гильза": "a shell casing", "двушка": "a two-kopeck coin", "огарок свечи": "a candle stub", "золотой перстень": "a gold signet ring", "детская сандалия": "a child's sandal", "ещё не прожито": "not lived yet", "пусто": "empty",
+    "гильза": "a shell casing", "двушка": "a two-kopeck coin", "огарок свечи": "a candle stub", "ещё не прожито": "not lived yet", "пусто": "empty",
     // вступление и согласие
     "Начать": "Begin", "В меню": "To the menu", "Разрешаю": "Allow", "Не сейчас": "Not now",
     // глава, сцена, выборы
