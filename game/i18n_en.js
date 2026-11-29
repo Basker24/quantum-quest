@@ -87,7 +87,7 @@
     // «Моя жизнь», «Пути», Тетрадь, «Я»
     "выбирал": "chose", "видел": "saw", "не видел": "didn't see", "смерть в Журнале": "death in the Notebook", "эта жизнь": "this life", "финал": "ending",
     "туман: ещё не прожито": "fog: not lived yet", "Тапни по сцене — откроется карточка с её развилками.": "Tap a scene to open a card with its forks.",
-    "Уменьшить": "Zoom out", "Увеличить": "Zoom in", "вписать": "fit", "я здесь": "I'm here", "к якорю": "to the anchor", "щипок, Ctrl+колесо, тяни": "pinch, Ctrl+wheel, drag",
+    "Уменьшить": "Zoom out", "Увеличить": "Zoom in", "вписать": "fit", "я здесь": "I'm here", "к якорю": "to the anchor", "тетрадь": "notebook", "Схема карандашом в тетради": "Pencil chart in a notebook", "обвёл — выбирал": "circled — chose", "буква — видел": "letter — seen", "ещё не видел": "not seen yet", "маркер — эта жизнь": "highlighter — this life", "двойная рамка — финал": "double box — ending", "стёрто — ещё не прожито": "erased — not lived yet", "щипок, Ctrl+колесо, тяни": "pinch, Ctrl+wheel, drag",
     "Куда ведут дороги": "Where the roads lead",
     "Здесь только дороги, по которым я уже шёл: к финалам, где я был, и к тем, куда иду в этой жизни (до сегодняшнего дня, не дальше). Подсказки открываются по ступеням: каким надо стать, главные развилки, весь путь.": "Only the roads I've already walked are here: to endings I've reached, and to the ones I'm heading for in this life (up to today, no further). Hints open in steps: who to become, the key forks, the whole road.",
     "Те, кем я был. Каждая строка — я, который не вернулся.": "The ones I was. Every line is a me who never came back.",

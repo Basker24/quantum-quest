@@ -194,9 +194,12 @@
     <div class="flow-legend mono tiny">
       <span><i class="lg taken"></i>выбирал</span><span><i class="lg shown"></i>видел</span><span><i class="lg unk"></i>не видел</span><span><i class="lg dead"></i>смерть в Журнале</span><span><i class="lg now"></i>эта жизнь</span><span><i class="lg fin"></i>финал</span><span><i class="lg fogd"></i>туман: ещё не прожито</span>
     </div>
+    <div class="flow-legend nb-legend mono tiny">
+      <span><i class="nl ring">А</i>обвёл — выбирал</span><span><i class="nl">Б</i>буква — видел</span><span><i class="nl">?</i>ещё не видел</span><span><i class="nl red">✝</i>смерть в Журнале</span><span><i class="nl mark"></i>маркер — эта жизнь</span><span><i class="nl box2"></i>двойная рамка — финал</span><span><i class="nl erase"></i>стёрто — ещё не прожито</span>
+    </div>
     <p class="dim tiny flow-hint">Тапни по сцене — откроется карточка с её развилками.</p>
     <p id="flow-guide" class="tiny mono" hidden></p>
-    <div class="zoombar mono tiny"><button id="z-out" class="ghost" aria-label="Уменьшить">−</button><button id="z-fit" class="ghost">вписать</button><button id="z-in" class="ghost" aria-label="Увеличить">+</button><button id="z-here" class="ghost">я здесь</button><button id="z-anchor" class="ghost">к якорю</button><span class="dim">щипок, Ctrl+колесо, тяни</span></div>
+    <div class="zoombar mono tiny"><button id="z-out" class="ghost" aria-label="Уменьшить">−</button><button id="z-fit" class="ghost">вписать</button><button id="z-in" class="ghost" aria-label="Увеличить">+</button><button id="z-here" class="ghost">я здесь</button><button id="z-anchor" class="ghost">к якорю</button><button id="z-nb" class="ghost" aria-pressed="true" title="Схема карандашом в тетради">тетрадь</button><span class="dim">щипок, Ctrl+колесо, тяни</span></div>
     <div class="flow-stage"><div id="flow-wrap"><div id="flow-canvas"></div></div><aside id="flow-card" class="flow-card" hidden role="dialog" aria-live="polite"></aside><div id="flow-mini" class="flow-mini" aria-hidden="true"></div></div>
   </section>
 

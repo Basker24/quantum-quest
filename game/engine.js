@@ -1587,6 +1587,9 @@
 
   // ---------- зум и перетаскивание схемы (прокрутка в обе стороны — сам #flow-wrap)
   let flowZoom = 1, flowSize = { w: 1, h: 1 };
+  // вид схемы: «тетрадь» (карандаш на серой рабочей бумаге) или прежняя тёмная схема
+  const NBKEY = "qq_flow_nb";
+  let flowNb = !!store.get(NBKEY, true);
   function setFlowZoom(z, cx, cy) {
     const wrap = $("#flow-wrap"), svg = $("#flow-canvas svg");
     if (!svg) return;
@@ -1603,6 +1606,7 @@
     const wrap = $("#flow-wrap");
     $("#z-in").onclick = () => setFlowZoom(flowZoom * 1.25);
     $("#z-out").onclick = () => setFlowZoom(flowZoom / 1.25);
+    $("#z-nb").onclick = () => { flowNb = !flowNb; store.set(NBKEY, flowNb); renderFlow(); };
     $("#z-fit").onclick = () => { setFlowZoom(Math.min((wrap.clientWidth - 4) / flowSize.w, 1)); wrap.scrollLeft = 0; }; // по ширине: все дорожки видны, вниз — прокруткой
     wrap.addEventListener("wheel", (e) => { if (!e.ctrlKey) return; e.preventDefault(); setFlowZoom(flowZoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1), e.clientX, e.clientY); }, { passive: false });
     const pts = new Map(); let pinch = null, drag = null;
@@ -1800,8 +1804,39 @@
     return `<div class="fog-html" aria-hidden="true">${imgs}</div>`;
   }
 
+  // ---------- тетрадь: карандашные рамки, бумага, ремарки ----------
+  // рамка от руки: углы чуть гуляют, конец штриха заходит за начало
+  function handBox(w, h, rnd, j) {
+    const d = () => (rnd() * 2 - 1) * j;
+    const p = [[d(), d()], [w + d(), d()], [w + d(), h + d()], [d(), h + d()]];
+    const o = (rnd() * 4 + 3).toFixed(1);
+    return `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)} L${p[1][0].toFixed(1)} ${p[1][1].toFixed(1)} L${p[2][0].toFixed(1)} ${p[2][1].toFixed(1)} L${p[3][0].toFixed(1)} ${p[3][1].toFixed(1)} L${p[0][0].toFixed(1)} ${(+p[0][1] - +o * 0.2).toFixed(1)} l${o} ${(rnd() - 0.5).toFixed(1)}`;
+  }
+  // волокна и крапинки серой бумаги — одна плитка на всю схему (фон, без перерисовки)
+  let nbTile = null;
+  function nbPaperTile() {
+    if (nbTile) return nbTile;
+    try {
+      const c = document.createElement("canvas"); c.width = c.height = 180;
+      const x = c.getContext("2d"), rnd = fogRng(19960728);
+      for (let i = 0; i < 2600; i++) { const v = rnd() < 0.5 ? 0 : 255; x.fillStyle = `rgba(${v},${v},${v},${(rnd() * 0.07).toFixed(3)})`; x.fillRect(rnd() * 180, rnd() * 180, 1 + rnd() * 1.2, 1 + rnd() * 1.2); }
+      for (let i = 0; i < 22; i++) { // волокна переработки
+        const a = rnd() * Math.PI, l = 4 + rnd() * 10, cx = rnd() * 180, cy = rnd() * 180;
+        x.strokeStyle = `rgba(${rnd() < 0.7 ? "40,38,34" : "240,238,230"},${(0.08 + rnd() * 0.1).toFixed(2)})`; x.lineWidth = 0.6;
+        x.beginPath(); x.moveTo(cx, cy); x.quadraticCurveTo(cx + Math.cos(a) * l / 2 + rnd() * 3, cy + Math.sin(a) * l / 2 + rnd() * 3, cx + Math.cos(a) * l, cy + Math.sin(a) * l); x.stroke();
+      }
+      for (let i = 0; i < 5; i++) { x.fillStyle = "rgba(30,28,24,.35)"; x.beginPath(); x.arc(rnd() * 180, rnd() * 180, 0.5 + rnd() * 0.6, 0, 7); x.fill(); } // соринки
+      nbTile = c.toDataURL("image/png");
+    } catch (e) { nbTile = ""; }
+    return nbTile;
+  }
+
   function renderFlow() {
     const L = flowLayout(), { pos, kids, deathsOf, W, H } = L;
+    const nb = flowNb, nbRnd = fogRng(4121996);
+    $("#flow").classList.toggle("nb", nb);
+    const zb = $("#z-nb"); if (zb) { zb.setAttribute("aria-pressed", nb ? "true" : "false"); zb.classList.toggle("on", nb); }
+    if (nb) { const t = nbPaperTile(); $("#flow-canvas").style.backgroundImage = t ? `url(${t})` : ""; } else $("#flow-canvas").style.backgroundImage = "";
     const visited = meta.visited, taken = meta.taken, shown = meta.shown;
     const life = new Set(S ? [...S.stack.map((s) => s.scene), S.scene] : []);
     const gp = guideOn && G.guides && G.guides[guideOn];
@@ -1812,7 +1847,7 @@
     const open = (id) => devOn || visited[id] || gScenes.has(id);
     const secretLocked = (id) => { const g = G.guides && G.guides[id]; return g && g.secret && !visited[id] && !(g.gate && visited[g.gate]); };
     const laneOpen = {}; for (const id of Object.keys(visited)) laneOpen[laneOf(id)] = true;
-    let edges = "", nodes = "", deaths = "", fog = null, lanes = "", axis = "";
+    let edges = "", nodes = "", deaths = "", fog = null, lanes = "", axis = "", marks = "";
     // фон дорожек и подписи
     LANES.forEach(([l, name], i) => {
       const x = L.colX(i) - 12, nowLane = S && laneOf(S.scene) === l;
@@ -1849,7 +1884,9 @@
           continue;
         }
         const g = gScenes.has(id) && gScenes.has(t) ? " guide" : "", now = life.has(id) && life.has(t) ? " now" : "";
-        edges += `<path class="edge ${s}${now}${g}" d="${curve(a, pos[t])}"/>`;
+        const dd = curve(a, pos[t]);
+        edges += `<path class="edge ${s}${now}${g}" d="${dd}"/>`;
+        if (nb) { if (now) marks += `<path class="mark" d="${dd}"/>`; if (s !== "shown") edges += `<path class="edge p2 ${s}${g}" d="${dd}" transform="translate(${(nbRnd() * 1.6 - 0.8).toFixed(1)},${(nbRnd() * 1.2 - 0.3).toFixed(1)})"/>`; }
       }
     }
     // узлы
@@ -1868,6 +1905,11 @@
         const onGuide = gChoice[id] === c.id;
         const see = isOpen && (tk || sh || onGuide || devOn);
         const cls = !isOpen ? "unk" : (dead && tk ? "dead" : tk ? "taken" : sh || devOn ? "shown" : "unk") + (onGuide ? " guide" : "");
+        if (nb) { // буква от руки: выбранная обведена ручкой, смертельная зачёркнута красным
+          const ch = see ? LETTERS[i] || i + 1 : "?";
+          chips += `<g class="chip ${cls}" transform="translate(${cx},${H - 19})">${tk || onGuide ? `<ellipse class="ring" cx="${cw / 2}" cy="7" rx="${(7.5 + nbRnd()).toFixed(1)}" ry="${(7 + nbRnd()).toFixed(1)}" transform="rotate(${(nbRnd() * 30 - 15) | 0} ${cw / 2} 7)"/>` : ""}<text x="${cw / 2}" y="12" text-anchor="middle">${ch}</text>${dead && tk ? `<path class="strike" d="M1 ${(9 + nbRnd() * 2).toFixed(1)} L${cw - 1} ${(4 + nbRnd() * 2).toFixed(1)}"/>` : ""}</g>`;
+          return;
+        }
         chips += `<g class="chip ${cls}" transform="translate(${cx},${H - 19})"><rect width="${cw}" height="14" rx="3"/><text x="${cw / 2}" y="11" text-anchor="middle">${see ? (dead && tk ? "✝" : LETTERS[i] || i + 1) : "?"}</text></g>`;
       });
       const hideName = !isOpen || (kind === "final" && secretLocked(id) && !devOn);
@@ -1875,17 +1917,18 @@
       const yr = kind === "final" || kind === "end" ? "" : esc(yearOf(sc.date) || "");
       const cls = ["fnode", "k-" + kind, isOpen ? "" : "fog", life.has(id) ? "now" : "", here ? "here" : "", gScenes.has(id) ? "guide" : ""].join(" ").replace(/\s+/g, " ").trim();
       nodes += `<g class="${cls}" data-id="${esc(id)}" tabindex="0" role="button" transform="translate(${p.x},${p.y})"><title>${hideName ? "ещё не прожито" : title}</title>
-        <rect width="${W}" height="${H}" rx="${kind === "scene" ? 7 : 3}"/>${kind === "final" ? `<rect class="inner" x="3" y="3" width="${W - 6}" height="${H - 6}" rx="2"/>` : ""}
+        ${nb ? `<rect class="hit" width="${W}" height="${H}"/><path class="bx" d="${handBox(W, H, nbRnd, 1.6)}"/><path class="bx b2" d="${handBox(W, H, nbRnd, 2.2)}"/>${kind === "final" ? `<path class="bx inner" d="${handBox(W - 8, H - 8, nbRnd, 1.4)}" transform="translate(4,4)"/>` : ""}` : `<rect width="${W}" height="${H}" rx="${kind === "scene" ? 7 : 3}"/>${kind === "final" ? `<rect class="inner" x="3" y="3" width="${W - 6}" height="${H - 6}" rx="2"/>` : ""}`}
         ${kick ? `<text x="10" y="13" class="fk">${kick}</text>` : ""}
         <text x="10" y="${kick ? 29 : 19}" class="ft">${hideName ? "?" : title.length > 21 ? title.slice(0, 20) + "…" : title}</text>
         ${yr && kind === "scene" ? `<text x="10" y="${isOpen ? 33 : 40}" class="fd">${yr}${isOpen && sc.age != null ? " · мне " + sc.age : ""}</text>` : ""}
-        ${chips}${here ? `<g class="here-flag" transform="translate(0,-8)"><rect width="64" height="15" rx="3"/><text x="32" y="11" text-anchor="middle">я здесь</text></g>` : ""}</g>`;
+        ${chips}${here ? (nb ? `<g class="here-ink"><ellipse cx="${W / 2}" cy="${H / 2}" rx="${W / 2 + 16}" ry="${H / 2 + 12}" transform="rotate(-3 ${W / 2} ${H / 2})"/><ellipse cx="${W / 2 + 1}" cy="${H / 2 + 1}" rx="${W / 2 + 19}" ry="${H / 2 + 9}" transform="rotate(2 ${W / 2} ${H / 2})"/><text x="${W + 10}" y="-2">я здесь</text></g>` : `<g class="here-flag" transform="translate(0,-8)"><rect width="64" height="15" rx="3"/><text x="32" y="11" text-anchor="middle">я здесь</text></g>`) : ""}</g>`;
       // смерти — кружки справа
       (deathsOf[id] || []).forEach((d, k) => {
         const inJ = meta.journal[d], dx = p.x + W + 14 + (k % 2) * 18, dy = p.y + 10 + Math.floor(k / 2) * 18;
         const dd = G.deaths[d];
         deaths += `<line class="dlink${inJ ? " seen" : ""}" x1="${p.x + W}" y1="${p.y + 18}" x2="${dx}" y2="${dy}"/>`;
-        deaths += `<g class="dnode${inJ ? " seen" : ""}${isOpen ? "" : " fog"}" data-death="${esc(d)}" transform="translate(${dx},${dy})"><title>${inJ ? esc("✝ " + (yearOf(dd.date) || "") + " · " + (dd.title || "")) : "смерть, которой ещё не было"}</title><circle r="7"/><text y="3.5" text-anchor="middle">${inJ ? "✝" : "?"}</text></g>`;
+        const dmark = nb ? `<circle class="hit" r="9"/>${inJ ? `<path class="cross" d="M${(nbRnd() - 0.5).toFixed(1)} -8 L${(nbRnd() - 0.5).toFixed(1)} 8 M-6 ${(-3 + nbRnd()).toFixed(1)} L6 ${(-3 + nbRnd()).toFixed(1)}"/>` : `<text y="5" text-anchor="middle">?</text>`}` : `<circle r="7"/><text y="3.5" text-anchor="middle">${inJ ? "✝" : "?"}</text>`;
+        deaths += `<g class="dnode${inJ ? " seen" : ""}${isOpen ? "" : " fog"}" data-death="${esc(d)}" transform="translate(${dx},${dy})"><title>${inJ ? esc("✝ " + (yearOf(dd.date) || "") + " · " + (dd.title || "")) : "смерть, которой ещё не было"}</title>${dmark}</g>`;
       });
     }
     // пелена тумана: сеяные клубы, живущие своими циклами; открытым сценам — рваные поляны
@@ -1894,13 +1937,20 @@
       const thin = 1 - 0.25 * (LANES.filter(([l]) => laneOpen[l]).length / LANES.length); // мир яснеет — туман редеет
       fog = makeFog(L, openPts, thin);
     }
-    const defs = `<defs>` +
+    const paperCol = (getComputedStyle($("#flow")).getPropertyValue("--nb-paper") || "#b5b2a9").trim();
+    const defs = nb ? `<defs>` +
+      `<pattern id="nbgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0 L0 0 0 20" fill="none" stroke="#3d5a80" stroke-opacity=".2" stroke-width=".8"/></pattern>` +
+      `<radialGradient id="fogpuff"><stop offset="0" stop-color="${paperCol}" stop-opacity=".9"/><stop offset=".6" stop-color="${paperCol}" stop-opacity=".55"/><stop offset="1" stop-color="${paperCol}" stop-opacity="0"/></radialGradient>` +
+      `<radialGradient id="fogpuffb"><stop offset="0" stop-color="#d4d1c8" stop-opacity=".5"/><stop offset=".6" stop-color="#cbc8bf" stop-opacity=".25"/><stop offset="1" stop-color="#c6c3ba" stop-opacity="0"/></radialGradient>` +
+      `<radialGradient id="fogrim"><stop offset="0" stop-color="#4a4740" stop-opacity=".07"/><stop offset="1" stop-color="#4a4740" stop-opacity="0"/></radialGradient>` +
+      `<radialGradient id="fogbank"><stop offset="0" stop-color="${paperCol}" stop-opacity=".5"/><stop offset="1" stop-color="${paperCol}" stop-opacity="0"/></radialGradient>` +
+      `</defs>` : `<defs>` +
       `<radialGradient id="fogpuff"><stop offset="0" stop-color="#93aec9" stop-opacity=".15"/><stop offset=".55" stop-color="#7e9bbd" stop-opacity=".085"/><stop offset="1" stop-color="#6f8dab" stop-opacity="0"/></radialGradient>` +
       `<radialGradient id="fogpuffb"><stop offset="0" stop-color="#a9b4c6" stop-opacity=".14"/><stop offset=".6" stop-color="#96a3b6" stop-opacity=".07"/><stop offset="1" stop-color="#8a99ad" stop-opacity="0"/></radialGradient>` +
       `<radialGradient id="fogrim"><stop offset="0" stop-color="#d5e4f4" stop-opacity=".11"/><stop offset=".6" stop-color="#b9cfe6" stop-opacity=".055"/><stop offset="1" stop-color="#a9c2dc" stop-opacity="0"/></radialGradient>` +
       `<radialGradient id="fogbank"><stop offset="0" stop-color="#5f7896" stop-opacity=".13"/><stop offset=".7" stop-color="#51698a" stop-opacity=".06"/><stop offset="1" stop-color="#49607e" stop-opacity="0"/></radialGradient>` +
       `</defs>`;
-    $("#flow-canvas").innerHTML = `<svg width="${L.width * flowZoom}" height="${L.height * flowZoom}" viewBox="0 0 ${L.width} ${L.height}" role="img" aria-label="Моя жизнь: схема всех развилок">${defs}<g class="lanes">${lanes}</g><g class="axis">${axis}</g><g class="edges">${edges}</g><g class="deaths">${deaths}</g><g class="nodes">${nodes}</g></svg>${fog ? fogHtml(L, fog, defs) : ""}`;
+    $("#flow-canvas").innerHTML = `<svg width="${L.width * flowZoom}" height="${L.height * flowZoom}" viewBox="0 0 ${L.width} ${L.height}" role="img" aria-label="Моя жизнь: схема всех развилок">${defs}${nb ? `<rect class="nb-grid" width="${L.width}" height="${L.height}" fill="url(#nbgrid)"/><line class="nb-margin" x1="${L.AX - 2}" x2="${L.AX - 2}" y1="0" y2="${L.height}"/>` : ""}<g class="lanes">${lanes}</g><g class="axis">${axis}</g><g class="marks">${marks}</g><g class="edges">${edges}</g><g class="deaths">${deaths}</g><g class="nodes">${nodes}</g></svg>${fog ? fogHtml(L, fog, defs) : ""}`;
     flowSize = { w: L.width, h: L.height };
     const lanesOpen = LANES.filter(([l]) => laneOpen[l]).length;
     $("#flow-count").textContent = `${progressLine()} · развилок: ${opened} из ${total} · дорожек открыто: ${lanesOpen} из ${LANES.length}`;
