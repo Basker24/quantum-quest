@@ -41,6 +41,13 @@ figcaption{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.35}
 .facts .nums{font-family:var(--serif);font-size:20px;margin:0 0 6px}
 .facts .where{color:var(--muted);margin:0 0 20px}
 .warn{background:var(--panel-2);border-left:3px solid var(--accent);padding:12px 16px;border-radius:2px;font-size:15px;text-align:left;max-width:720px;margin:0 auto}
+.feat .lead{font-family:var(--serif);font-size:19px;max-width:64ch;margin:0 0 18px}
+.ticks{display:block!important}.ticks li{border:0!important;padding:0 0 8px 26px!important;position:relative}
+.ticks li::before{content:"✔";position:absolute;left:0;color:var(--accent)}
+.ch h2{margin-top:18px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-block:24px;border-bottom:1px solid var(--line)}
+.shots figure{margin:0}.shots img{width:100%;display:block;border-radius:3px;border:1px solid var(--line);cursor:zoom-in}
+@media (max-width:760px){.shots{grid-template-columns:minmax(0,1fr)}}
 dialog{border:0;padding:0;background:transparent;max-width:min(1200px,96vw)}dialog::backdrop{background:#000d}dialog img{width:100%;display:block}
 @media (max-width:760px){
   .hero{aspect-ratio:auto;min-height:420px;background-position:72% 60%}
@@ -52,7 +59,7 @@ dialog{border:0;padding:0;background:transparent;max-width:min(1200px,96vw)}dial
 }
 </style>
 
-<div class="mocknote"><b>Макет</b> страницы на itch.io. Новый текст на твой вердикт, кадры из игры.</div>
+<div class="mocknote"><b>Макет</b> страницы на itch.io. Текст по твоим правкам от 30.11.</div>
 <div class="wrap"><div class="column">
 
 <header class="hero"><div class="hero-in">
@@ -64,65 +71,40 @@ dialog{border:0;padding:0;background:transparent;max-width:min(1200px,96vw)}dial
 <div class="body">
 
 <section class="ch"><div class="txt">
-  <h2>Ты умер. Но это не конец твоей истории.</h2>
-  <p>Кемерово. Лето 1996 года.</p>
-  <p>Семилетний Андрей Самохин тонет в Чёрной заводи. Его вытаскивают из воды. Он выживает — и с этого момента смерть становится для него чем-то другим.</p>
-  <p>Когда Андрей погибает, его история не заканчивается. Он продолжается в той версии мира, где уцелел, и помнит, как умер. На его пути он может стать шахтёром, физиком, геологом, человеком с семьёй или кем-то, кого прежний Андрей никогда не знал.</p>
-  <p>Он не возвращается в прошлое. Он оказывается в ветви, где всё ещё жив.</p>
-</div><figure><img src="img/sh_04_death.jpg" alt="Экран смерти"><figcaption>Смерть в игре — не конец.</figcaption></figure></section>
-
-<section class="ch flip"><div class="txt">
-  <h2>Одна судьба — не единственная возможная</h2>
-  <p>В 1957 году физик Хью Эверетт предложил многомировую интерпретацию квантовой механики. Согласно ей, квантовые события не обязаны сводиться к одному-единственному исходу: разные результаты могут соответствовать разным ветвям реальности.</p>
-  <p>Из этой идеи выросло рассуждение о квантовом бессмертии. Если в одних ветвях наблюдатель погибает, а в других остаётся жив, то с его субъективной точки зрения продолжение опыта возможно только там, где он выжил.</p>
-  <p>Это не доказанная теория бессмертия. Но «Тот, кто остался» превращает эту спорную идею в основу художественного мира.</p>
-  <p>Андрей не побеждает смерть. Он продолжает путь через варианты собственной жизни.</p>
-</div><figure><img src="img/twotimes.jpg" alt="Два времени"><figcaption>Два времени одной жизни.</figcaption></figure></section>
-
-<section class="ch"><div class="txt">
-  <h2>Мир помнит то, чего ты больше не видишь</h2>
-  <p>Каждая новая жизнь — не повтор предыдущей.</p>
-  <p>Решения, которые ты принимал раньше, могут изменить обстоятельства следующего существования. Люди, которых ты встретил, могут оказаться другими. События, казавшиеся неизбежными, больше не обязаны происходить.</p>
-  <p>И всё же прежние жизни не исчезают.</p>
-  <p>Они остаются в памяти Андрея. В голосах Хора. В мелочах, которые постепенно выдают: нынешний мир — не тот, из которого ты ушёл.</p>
-</div><figure><img src="img/sh_06_journal.jpg" alt="Тетрадь Хора"><figcaption>Тетрадь Хора.</figcaption></figure></section>
-
-<section class="lives">
-  <h2>Девять жизней. Одна история.</h2>
-  <p>От Кузбасса девяностых до 2061 года Андрей проживает разные биографии. У каждой — собственные обстоятельства, близкие, ошибки и цена выживания.</p>
-  <p>Игра не предлагает случайно перебрасывать героя между одинаковыми уровнями. Она рассказывает несколько полноценных жизненных историй, которые постепенно складываются в одну.</p>
-  <div class="strip">
-    <figure><img src="img/life0.jpg" alt=""><figcaption>Шахта и горноспасатели</figcaption></figure>
-    <figure><img src="img/life1.jpg" alt=""><figcaption>Физфак в Томске</figcaption></figure>
-    <figure><img src="img/life2.jpg" alt=""><figcaption>Геологи в тайге</figcaption></figure>
-    <figure><img src="img/life3.jpg" alt=""><figcaption>Долги у Сварного</figcaption></figure>
-    <figure><img src="img/life4.jpg" alt=""><figcaption>Таиланд</figcaption></figure>
-    <figure><img src="img/life5.jpg" alt=""><figcaption>Голоса и скит</figcaption></figure>
-    <figure><img src="img/life6.jpg" alt=""><figcaption>Семья и «Азот»</figcaption></figure>
-  </div>
-</section>
+  <p>Лето девяносто шестого. Семилетний Андрей уходит под воду в Чёрной заводи, и его вытаскивают. С этого дня умереть ему не удаётся.</p>
+  <p>Он гибнет в шахте, в горах под грозой, в подвале за столом с наганом. И снова стоит в той же минуте, перед тем же выбором, только теперь помнит, как умер. А мир вокруг уже не тот.</p>
+  <h2>Сколько раз можно умереть, чтобы остаться собой?</h2>
+</div><figure><img src="img/sh_04_death.jpg" alt="Экран смерти"></figure></section>
 
 <section class="feat">
-  <h2>Играй. Помни. Меняйся.</h2>
-  <ul>
-    <li><b>Память между жизнями</b>Пережитое не обнуляется вместе с телом.</li>
-    <li><b>Дрейф</b>Чем сильнее ты вмешиваешься в ход событий, тем дальше мир уходит от знакомой версии.</li>
-    <li><b>Хор</b>Память тех, кто не вернулся, продолжает звучать внутри героя.</li>
-    <li><b>Разветвлённая история</b>Выборы определяют не только исход сцены, но и то, каким окажется следующий мир.</li>
+  <p class="lead">«Тот, кто остался» — текстовая игра о квантовом бессмертии. Сибирь девяностых, нулевые, будущее до 2061 года. Несколько жизней одного человека, и ни одна не похожа на другую.</p>
+  <ul class="ticks">
+    <li>В основе — настоящая физика: многомировая интерпретация Хью Эверетта и мысленный эксперимент о квантовом бессмертии</li>
+    <li>81 смерть, 26 концовок</li>
+    <li>Смерть — не проигрыш: ты остаёшься и помнишь, как умер</li>
+    <li>Каждый выбор что-то меняет: от следующей сцены до финала. Случая нет</li>
+    <li>Русский и английский</li>
   </ul>
 </section>
 
-<section class="ch flip"><div class="txt">
-  <h2>«Моя жизнь»</h2>
-  <p>Схема всех развилок в тетради: прожитое обведено, непрожитое пока стёрто.</p>
-</div><figure><img src="img/sh_05_mylife.jpg" alt="Схема «Моя жизнь»"><figcaption>Схема «Моя жизнь».</figcaption></figure></section>
+<section class="lives">
+  <div class="strip">
+    <figure><img src="img/life0.jpg" alt=""></figure>
+    <figure><img src="img/life1.jpg" alt=""></figure>
+    <figure><img src="img/life2.jpg" alt=""></figure>
+    <figure><img src="img/life3.jpg" alt=""></figure>
+    <figure><img src="img/life4.jpg" alt=""></figure>
+    <figure><img src="img/life5.jpg" alt=""></figure>
+    <figure><img src="img/life6.jpg" alt=""></figure>
+  </div>
+</section>
+
+<section class="shots">
+  <figure><img src="img/sh_03_choice.jpg" alt="Сцена с выбором"></figure>
+  <figure><img src="img/sh_05_mylife.jpg" alt="Схема «Моя жизнь»"></figure>
+</section>
 
 <section class="facts">
-  <p class="nums">«Тот, кто остался»</p>
-  <p>Текстовая научно-фантастическая игра о многомирии, памяти и нескольких возможных жизнях одного человека.</p>
-  <p class="nums">163 сцены · 81 смерть · 26 концовок</p>
-  <p class="where">Русский и английский · игра в браузере · бесплатно</p>
-  <p class="nums"><i>Ты не возвращаешься в прошлое. Ты продолжаешь жить в мире, где всё пошло иначе.</i></p>
   <div class="warn"><b>16+.</b> В игре много смертей, в том числе смерть ребёнка. Есть мысли о самоубийстве, психическое расстройство, азартные игры со смертельным исходом, аварии в шахте и вымышленная война. Если тебе сейчас тяжело, в разделе «Об игре и помощь» есть телефоны, по которым ответят.</div>
 </section>
 
@@ -130,7 +112,7 @@ dialog{border:0;padding:0;background:transparent;max-width:min(1200px,96vw)}dial
 <dialog id="z"><img id="zi" alt=""></dialog>
 <script>
 const d=document.getElementById('z'),zi=document.getElementById('zi');
-document.querySelectorAll('.ch img,.strip img').forEach(i=>i.addEventListener('click',()=>{zi.src=i.src;d.showModal()}));
+document.querySelectorAll('.ch img,.strip img,.shots img').forEach(i=>i.addEventListener('click',()=>{zi.src=i.src;d.showModal()}));
 d.addEventListener('click',()=>d.close());
 document.getElementById('run').addEventListener('click',e=>{e.target.textContent='Здесь запустится игра';});
 </script>
