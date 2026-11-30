@@ -1,152 +1,128 @@
 <title>Тот, кто остался — itch</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=PT+Sans:wght@400;700&display=swap">
 <style>
-/* Layout: itch-style project page — fixed page background, centered 960px column, game embed + description left, screenshots right. Single dark look (it is the game's own page theme). */
+/* Layout: страница itch, содержимое — буклет из глав: заголовок, короткий текст, кадр из игры. Single dark look (тема страницы игры). */
 :root{
-  --page:#120d09;        /* coal under the background image */
-  --panel:#1b1510;       /* itch "inner column" */
-  --panel-2:#241c15;
-  --text:#e8dccb;        /* lamp-lit paper */
-  --muted:#a89580;
-  --link:#e3a95a;        /* lamp amber */
-  --button:#c9873c;
-  --button-text:#1b1208;
-  --line:#3a2e22;
-  --water:#7fa3c2;       /* night window */
-  --serif:"Lora", Georgia, "Times New Roman", serif;
-  --sans:"PT Sans", "Segoe UI", Arial, sans-serif;
+  --page:#0f0c09; --panel:#17120e; --panel-2:#211a14; --text:#ebe0cf; --muted:#a8957f;
+  --accent:#e3a95a; --line:#33281e; --button:#c9873c; --button-text:#1b1208;
+  --serif:"Lora",Georgia,"Times New Roman",serif; --sans:"PT Sans","Segoe UI",Arial,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--page) url(img/bg.jpg) center top/cover fixed no-repeat;color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.55}
-a{color:var(--link)}
+body{background:var(--page);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6}
 .mocknote{background:#000a;color:var(--muted);font-size:13px;text-align:center;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .mocknote b{color:var(--text)}
-.wrap{max-width:980px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.column{background:color-mix(in srgb,var(--panel) 94%,transparent);border-radius:4px;overflow:hidden;box-shadow:0 10px 40px #0009}
-.header{padding:34px 32px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#00000055,transparent)}
-.header h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0;text-wrap:balance}
-.header .sub{font-family:var(--serif);font-style:italic;color:var(--link);margin-top:6px;font-size:18px}
-.header .en{color:var(--muted);font-size:14px;margin-top:4px;letter-spacing:.02em}
-.embed{position:relative;aspect-ratio:1280/800;max-width:100%;background:#000 url(img/s1.jpg) center/cover;display:grid;place-items:center}
-.embed::after{content:"";position:absolute;inset:0;background:#0008}
-.run{position:relative;z-index:1;font:700 18px var(--sans);background:var(--button);color:var(--button-text);border:0;border-radius:3px;padding:14px 30px;cursor:pointer;box-shadow:0 4px 18px #0008}
+.wrap{max-width:980px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.column{background:var(--panel);border-radius:4px;overflow:hidden;box-shadow:0 10px 40px #000a}
+.hero{position:relative;aspect-ratio:16/8;max-width:100%;background:#000 url(img/hero.jpg) 70% 60%/cover;display:flex;align-items:flex-end}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0f0c09ee 0%,#0f0c09aa 38%,transparent 70%),linear-gradient(0deg,#17120e 0%,transparent 35%)}
+.hero-in{position:relative;z-index:1;padding:32px 36px;max-width:560px}
+.hero h1{font-family:var(--serif);font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.hero .sub{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:19px;margin:0 0 18px}
+.run{font:700 17px var(--sans);background:var(--button);color:var(--button-text);border:0;border-radius:3px;padding:12px 26px;cursor:pointer}
 .run:focus-visible{outline:2px solid var(--text);outline-offset:3px}
-.embed .hint{position:absolute;bottom:12px;z-index:1;color:var(--muted);font-size:13px}
-.body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;padding:28px 32px 36px}
-.desc{min-width:0;max-width:62ch}
-.desc h2{font-family:var(--serif);font-size:22px;margin:28px 0 8px}
-.desc h2:first-child{margin-top:0}
-.desc p{margin:0 0 12px}
-.desc .hook{font-family:var(--serif);font-size:22px;line-height:1.45;font-weight:600;margin-bottom:16px;text-wrap:balance}
-.desc .comps{color:var(--muted);font-style:italic}
-.desc .lead{font-family:var(--serif);font-size:19px;line-height:1.5}
-.desc ul{margin:0 0 12px;padding-left:20px}
-.desc li{margin-bottom:5px}
-.desc hr{border:0;border-top:1px solid var(--line);margin:26px 0}
-.warn{background:var(--panel-2);border-left:3px solid var(--link);padding:12px 16px;border-radius:2px;margin:16px 0;font-size:15px}
-.shots{display:flex;flex-direction:column;gap:12px;min-width:0}
-.shots img{width:100%;border-radius:3px;display:block;border:1px solid var(--line);cursor:zoom-in}
-.info{margin-top:26px;border:1px solid var(--line);border-radius:3px}
-.info summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--link)}
-.info table{width:100%;border-collapse:collapse;font-size:14px}
-.info td{padding:7px 14px;border-top:1px solid var(--line);vertical-align:top}
-.info td:first-child{color:var(--muted);width:38%;white-space:nowrap}
-.buy{margin-top:26px;background:var(--panel-2);border-radius:3px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-.buy .price{font-family:var(--serif);font-size:18px}
-.buy .price small{display:block;color:var(--muted);font-family:var(--sans);font-size:13px}
-.btn2{font:700 15px var(--sans);background:transparent;color:var(--link);border:1px solid var(--link);border-radius:3px;padding:9px 18px;cursor:pointer}
-.tags a{display:inline-block;margin:0 6px 6px 0;font-size:13px;text-decoration:none;background:var(--panel-2);padding:2px 8px;border-radius:2px}
-dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw)}
-dialog::backdrop{background:#000d}
-dialog img{width:100%;display:block;border-radius:3px}
+.body{padding:12px 36px 40px}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:34px;border-bottom:1px solid var(--line)}
+.ch.flip .txt{order:2}
+.ch h2,.lives h2,.feat h2{font-family:var(--serif);font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:0 0 14px;text-wrap:balance}
+.ch p{margin:0 0 12px;max-width:60ch}
+.ch figure,.strip figure{margin:0}
+.ch img{width:100%;display:block;border-radius:3px;border:1px solid var(--line);cursor:zoom-in}
+figcaption{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.35}
+.lives,.feat{padding-block:34px;border-bottom:1px solid var(--line)}
+.lives p{max-width:64ch;margin:0 0 18px}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;display:block;cursor:zoom-in}
+.feat ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+.feat li{padding-left:16px;border-left:2px solid var(--accent)}
+.feat li b{display:block;font-family:var(--serif);font-size:18px;font-weight:600}
+.facts{padding-block:30px;text-align:center}
+.facts .nums{font-family:var(--serif);font-size:20px;margin:0 0 6px}
+.facts .where{color:var(--muted);margin:0 0 20px}
+.warn{background:var(--panel-2);border-left:3px solid var(--accent);padding:12px 16px;border-radius:2px;font-size:15px;text-align:left;max-width:720px;margin:0 auto}
+dialog{border:0;padding:0;background:transparent;max-width:min(1200px,96vw)}dialog::backdrop{background:#000d}dialog img{width:100%;display:block}
 @media (max-width:760px){
-  .body{grid-template-columns:minmax(0,1fr);padding:22px 18px 30px}
-  .header{padding:26px 18px 18px}
-  .shots{display:grid;grid-template-columns:1fr 1fr}
+  .hero{aspect-ratio:auto;min-height:420px;background-position:72% 60%}
+  .hero::after{background:linear-gradient(0deg,#17120e 10%,#0f0c09bb 60%,#0f0c0966)}
+  .hero-in,.body{padding-left:20px;padding-right:20px}
+  .ch{grid-template-columns:minmax(0,1fr);gap:16px}.ch.flip .txt{order:0}
+  .strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .feat ul{grid-template-columns:minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
 
-<div class="mocknote"><b>Макет</b> страницы проекта на itch.io: так её увидит игрок. Настоящей страницы пока нет, цифры и тексты из текущей сборки.</div>
+<div class="mocknote"><b>Макет</b> страницы на itch.io. Новый текст на твой вердикт, кадры из игры.</div>
+<div class="wrap"><div class="column">
 
-<div class="wrap">
-<div class="column">
-  <div class="header">
-    <h1>Тот, кто остался</h1>
-    <div class="sub">текстовая игра о квантовом бессмертии</div>
-    <div class="en">The One Who Stayed · Кузбасс, 1996–2061 · русский и English</div>
+<header class="hero"><div class="hero-in">
+  <h1>Тот, кто остался</h1>
+  <p class="sub">текстовая игра о квантовом бессмертии</p>
+  <button class="run" type="button" id="run">Играть в браузере</button>
+</div></header>
+
+<div class="body">
+
+<section class="ch"><div class="txt">
+  <h2>Ты умер. Но это не конец твоей истории</h2>
+  <p>Кемерово, 1996 год. Семилетний Андрей Самохин тонет в реке и выживает. С того лета смерть для него перестаёт быть концом.</p>
+  <p>Когда Андрей гибнет, его жизнь не обрывается. Он снова оказывается перед тем же выбором и помнит, чем всё кончилось: удар, холод, последний вдох. Это знание остаётся с ним и открывает дороги, которых раньше не было.</p>
+</div><figure><img src="img/sh_04_death.jpg" alt="Экран смерти"><figcaption>После смерти можно перемотать назад и поступить иначе.</figcaption></figure></section>
+
+<section class="ch flip"><div class="txt">
+  <h2>Физика, от которой отмахивались тридцать лет</h2>
+  <p>В 1957 году аспирант Принстона Хью Эверетт предложил поверить квантовой механике до конца. При каждом квантовом событии мир расходится на ветви, и в каждой сбывается свой исход.</p>
+  <p>Из этой идеи выросло рассуждение о квантовом бессмертии. Если в одной ветви ты погиб, а в другой уцелел, изнутри ты всегда окажешься там, где выжил.</p>
+  <p>Доказательств нет, и проверять это на себе не стоит. Эта игра строит на спорной идее целую человеческую жизнь.</p>
+</div><figure><img src="img/twotimes.jpg" alt="Два времени"><figcaption>Два времени одной жизни.</figcaption></figure></section>
+
+<section class="ch"><div class="txt">
+  <h2>Те, кто не вернулся, остаются с тобой</h2>
+  <p>Каждый Андрей, погибший вместо него, никуда не исчезает. Их голоса звучат у него в голове, он зовёт их Хором. Они помнят то, чего он ещё не знает.</p>
+  <p>За вмешательство приходится платить. Чем чаще Андрей подгоняет судьбу под себя, тем заметнее сдвигается мир вокруг. Сначала в мелочах, вроде другого цвета трамваев или шрама не на той руке. Потом уже не в мелочах.</p>
+</div><figure><img src="img/sh_06_journal.jpg" alt="Тетрадь Хора"><figcaption>Тетрадь Хора: все, кем ты был и кто не вернулся.</figcaption></figure></section>
+
+<section class="lives">
+  <h2>Девять жизней одного человека</h2>
+  <p>После выпускного дорога расходится. Каждая жизнь проживается всерьёз, со своими людьми, долгами и способами умереть, от Кузбасса девяностых до 2061 года. Все они сходятся в одну ночь, и чем она кончится, зависит от того, кем ты стал.</p>
+  <div class="strip">
+    <figure><img src="img/life0.jpg" alt=""><figcaption>Шахта и горноспасатели</figcaption></figure>
+    <figure><img src="img/life1.jpg" alt=""><figcaption>Физфак в Томске</figcaption></figure>
+    <figure><img src="img/life2.jpg" alt=""><figcaption>Геологи в тайге</figcaption></figure>
+    <figure><img src="img/life3.jpg" alt=""><figcaption>Долги у Сварного</figcaption></figure>
+    <figure><img src="img/life4.jpg" alt=""><figcaption>Таиланд</figcaption></figure>
+    <figure><img src="img/life5.jpg" alt=""><figcaption>Голоса и скит</figcaption></figure>
+    <figure><img src="img/life6.jpg" alt=""><figcaption>Семья и «Азот»</figcaption></figure>
   </div>
+</section>
 
-  <div class="embed">
-    <button class="run" id="run" type="button">Запустить игру</button>
-    <div class="hint">играется прямо в браузере · 1280×800 · есть кнопка полного экрана</div>
-  </div>
+<section class="ch flip"><div class="txt">
+  <h2>Каждую развилку видно</h2>
+  <p>«Моя жизнь» — тетрадь, где карандашом начерчены все развилки. Прожитое обведено, непрожитое пока стёрто. По ней видно, куда ты ещё не ходил.</p>
+</div><figure><img src="img/sh_05_mylife.jpg" alt="Схема «Моя жизнь»"><figcaption>Схема «Моя жизнь».</figcaption></figure></section>
 
-  <div class="body">
-    <div class="desc">
-      <p>Томь ушла третьим летом подряд, по фарватеру гуляют с собаками. А Чёрная заводь у левого берега стоит полная до краёв. Учёные из Томска три лета гоняли по ней сонары и написали, что дна нет. Дно есть, я на нём лежал.</p>
-      <p>В июле девяносто шестого мне было семь. Коряга распорола мне ладонь, а Ника, Витькина двоюродная сестра, считала на берегу секунды. Откачал меня незнакомый старик в мокрой тельняшке и ушёл в тальник, оставив штормовку. Когда я откашлялся и открыл глаза, Ника сказала: «Двести пятьдесят две. Я считала».</p>
-      <p>По-взрослому я начал умирать после выпускного. Молния ударила в кедр на гольце и убила меня через корни. На дачном пруду лёд кончился на середине, когда я бежал к сыну. И каждый раз я снова стою в ту же минуту, перед тем же выбором, а тело помнит, как это было. Сколько раз я умирал, честно не помню. Это у них надо спрашивать, у тех, кто не вернулся. Они шепчут моим голосом и помнят всё.</p>
-      <p>Только если пользоваться этим нарочно, мир начинает съезжать в мелочах. Трамваи у вокзала вдруг оказались синими с белой полосой, и кондукторша посмотрела на меня как на пьяного: «Они всегда такие».</p>
-      <p>Кем я стану, решаешь ты. Шахта в бригаде у бати, а потом свой участок на той же шахте. Физфак, а от него две дороги. Геологи, металлолом у Сварного, Таиланд, психбольница или «Азот» и двое детей. Жизней девять, и все приводят сюда, на камень у заводи. Случая тут нет, всё решает выбор и то, каким я к нему подошёл.</p>
-      <p>Концовок двадцать шесть. До первого финала часа два, если не торопиться, а за один вечер всего не прожить. Читать можно в браузере, хоть с телефона, по-русски или по-английски, бесплатно. Сейчас без восемнадцати четыре, до рассвета успею рассказать.</p>
-      <div class="warn"><b>16+.</b> В самом начале тонет семилетний мальчик, а дальше смертей много, и все они описаны прямо и телесно. Есть мысли о самоубийстве, психическое расстройство, азартная игра со смертельным исходом, шахтные катастрофы и вымышленная война. Если тебе сейчас тяжело не только в игре, в разделе «Об игре и помощь» есть телефоны, по которым ответят.</div>
+<section class="feat">
+  <h2>Что в игре</h2>
+  <ul>
+    <li><b>Никакого рандома</b>Всё решают твои выборы и то, каким ты к ним пришёл.</li>
+    <li><b>Смерть как знание</b>Пережитая гибель открывает новые варианты.</li>
+    <li><b>Тетрадь Хора</b>Все, кем ты был и кто не вернулся.</li>
+    <li><b>«Одна жизнь»</b>Режим без возвратов, как у всех людей.</li>
+    <li><b>Иллюстрации и музыка</b>Свой кадр у каждой сцены, своё оформление у каждой жизни.</li>
+  </ul>
+</section>
 
-      <hr>
-      <h2>English</h2>
-      <p class="hook">Scientists from Tomsk spent three summers looking for the bottom of the Black Backwater. Their report says it has none. They could have asked me. It has a bottom. I've lain on it.</p>
-      <p>July 1996, Kemerovo, Siberia. I was seven when I drowned in the Black Backwater. The current pulled me under a snag. Then someone dragged me out onto the sand and got me breathing. Nika from our yard was counting the seconds the whole time, and when I coughed, she said, "Two hundred and fifty-two."</p>
-      <p>Since then I can't die for good. Lightning kills me on a bare summit, and I'm standing on the saddle in the rain again, the hammer humming over my shoulder, and I already know where it will strike. The ones who died instead of me never left. They talk in my head. I call them the Choir.</p>
-      <ul>
-        <li><b>Nine lives of one man:</b> miner, physics student in Tomsk, field hand with the geologists, Welder's errand boy, dive instructor in Thailand, a patient on a psych ward and a monk in the taiga, a husband and father at the chemical plant.</li>
-        <li><b>No dice.</b> Everything follows from your choices and from who I've become by then. And with every return the world shifts a little.</li>
-        <li><b>81 deaths, 26 endings.</b> Your first ending in about two hours, all of them in 8–10.</li>
-      </ul>
-      <p class="comps">For readers of Kate Atkinson's <i>Life After Life</i> and players of <i>Outer Wilds</i>. Fully translated; switch the language on the title screen.</p>
+<section class="facts">
+  <p class="nums">163 сцены · 81 смерть · 26 концовок · 9 жизней</p>
+  <p class="where">Русский и английский · в браузере, на телефоне и компьютере · бесплатно</p>
+  <div class="warn"><b>16+.</b> В игре много смертей, в том числе смерть ребёнка. Есть мысли о самоубийстве, психическое расстройство, азартные игры со смертельным исходом, аварии в шахте и вымышленная война. Если тебе сейчас тяжело, в разделе «Об игре и помощь» есть телефоны, по которым ответят.</div>
+</section>
 
-      <div class="buy">
-        <div class="price">Бесплатно<small>или «заплати сколько хочешь» — решает автор</small></div>
-        <button class="btn2" type="button" id="support">Поддержать автора</button>
-      </div>
-
-      <details class="info" open>
-        <summary>Подробнее</summary>
-        <table>
-          <tr><td>Статус</td><td>Released</td></tr>
-          <tr><td>Платформы</td><td>HTML5 (браузер, телефон и компьютер)</td></tr>
-          <tr><td>Автор</td><td>—</td></tr>
-          <tr><td>Жанр</td><td>Interactive Fiction</td></tr>
-          <tr><td>Языки</td><td>Русский, English</td></tr>
-          <tr><td>Управление</td><td>Мышь, клавиатура, сенсорный экран</td></tr>
-          <tr><td>Длина</td><td>Несколько часов</td></tr>
-          <tr><td>ИИ</td><td>Отмечено: при создании использован генеративный ИИ</td></tr>
-          <tr><td>Теги</td><td class="tags"><a href="#">Interactive Fiction</a><a href="#">Text based</a><a href="#">Choices Matter</a><a href="#">Multiple Endings</a><a href="#">Story Rich</a><a href="#">Psychological</a><a href="#">Sci-fi</a><a href="#">Atmospheric</a></td></tr>
-        </table>
-      </details>
-    </div>
-
-    <div class="shots" aria-label="Скриншоты">
-      <img src="img/s1.jpg" alt="Главное меню: стол деда, лампа, комета за окном">
-      <img src="img/s2.jpg" alt="Вступление про Эверетта">
-      <img src="img/s3.jpg" alt="Первый выбор у заводи">
-      <img src="img/s4.jpg" alt="Схема «Моя жизнь» в тумане">
-      <img src="img/s5.jpg" alt="Тетрадь Хора">
-      <img src="img/s6.jpg" alt="Два времени">
-    </div>
-  </div>
-</div>
-</div>
-
-<dialog id="zoom"><img id="zoomimg" alt=""></dialog>
-
+</div></div></div>
+<dialog id="z"><img id="zi" alt=""></dialog>
 <script>
-const dlg=document.getElementById('zoom'),zi=document.getElementById('zoomimg');
-document.querySelectorAll('.shots img').forEach(im=>im.addEventListener('click',()=>{zi.src=im.src;zi.alt=im.alt;dlg.showModal();}));
-dlg.addEventListener('click',()=>dlg.close());
-document.getElementById('run').addEventListener('click',e=>{e.target.textContent='Здесь запустится игра (в макете — нет)';});
-document.getElementById('support').addEventListener('click',e=>{e.target.textContent='На itch откроется окно оплаты';});
-document.querySelectorAll('.tags a').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+const d=document.getElementById('z'),zi=document.getElementById('zi');
+document.querySelectorAll('.ch img,.strip img').forEach(i=>i.addEventListener('click',()=>{zi.src=i.src;d.showModal()}));
+d.addEventListener('click',()=>d.close());
+document.getElementById('run').addEventListener('click',e=>{e.target.textContent='Здесь запустится игра';});
 </script>
