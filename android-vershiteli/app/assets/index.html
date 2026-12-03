@@ -155,6 +155,11 @@ h2{font-size:21px;color:var(--wine);text-align:center;margin:8px 4px 6px;line-he
   <button class="toggle back-btn" onclick="show('menu')">← В меню</button>
 </section>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="face" id="mbody"></div></div>
+<div class="modal" id="ask" onclick="if(event.target===this)askNo()"><div class="face" style="max-width:360px;text-align:center">
+  <h2>Выйти из партии?</h2><p class="txt" style="color:var(--muted)">Очки этой партии пропадут.</p>
+  <button class="next" onclick="askYes()">Выйти в меню</button>
+  <button class="next" style="background:var(--card);color:var(--wine)" onclick="askNo()">Продолжить игру</button>
+</div></div>
 
 <script src="cards.js"></script>
 <script>
@@ -337,12 +342,19 @@ function closeModal(){ $('modal').classList.remove('on'); }
 window.qqBack = function(){
   if ($('modal').classList.contains('on')){ closeModal(); return true; }
   if (!$('menu').classList.contains('on')){
-    if ($('game').classList.contains('on') && G && G.i > 0 && !confirm('Выйти из партии? Прогресс партии пропадёт.')) return true;
-    show('menu'); return true;
+    if ($('ask').classList.contains('on')){ askNo(); return true; }
+    quitGame(); return true;
   }
   return false;
 };
-$('quit').onclick = () => { if (!G || G.i === 0 || confirm('Выйти из партии? Прогресс партии пропадёт.')) show('menu'); };
+// confirm() в Android WebView не работает — своё окно подтверждения
+function quitGame(){
+  if ($('game').classList.contains('on') && G && (G.i > 0 || G.locked)) $('ask').classList.add('on');
+  else show('menu');
+}
+function askYes(){ $('ask').classList.remove('on'); show('menu'); }
+function askNo(){ $('ask').classList.remove('on'); }
+$('quit').onclick = quitGame;
 
 renderMenu();
 </script>
