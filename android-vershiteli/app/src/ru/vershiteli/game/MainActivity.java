@@ -3,6 +3,7 @@ package ru.vershiteli.game;
 import android.app.Activity;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
@@ -27,6 +28,7 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient());
+        web.addJavascriptInterface(new Bridge(), "Android");
         setContentView(web);
         if (state != null) web.restoreState(state);
         else web.loadUrl("file:///android_asset/index.html");
@@ -45,5 +47,12 @@ public class MainActivity extends Activity {
                 if (!"true".equals(v)) finish();
             }
         });
+    }
+
+    private class Bridge {
+        @JavascriptInterface
+        public void exit() {
+            runOnUiThread(new Runnable() { @Override public void run() { finishAndRemoveTask(); } });
+        }
     }
 }

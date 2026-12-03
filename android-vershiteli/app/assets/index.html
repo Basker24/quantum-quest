@@ -109,12 +109,70 @@ h2{font-size:21px;color:var(--wine);text-align:center;margin:8px 4px 6px;line-he
 .modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
 .modal.on{display:flex}
 .modal .face{max-height:90vh;overflow-y:auto;max-width:520px;width:100%}
+
+/* ---------- Посвящение ---------- */
+#intro{align-items:center;padding:20px 18px;
+  background:radial-gradient(ellipse at 50% 30%,#8a2c3a 0%,#4a121b 60%,#2a080e 100%)}
+.rays{position:fixed;inset:-50%;background:repeating-conic-gradient(from 0deg,#e6cd9410 0deg 6deg,transparent 6deg 18deg);
+  animation:spin 90s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.letter{position:relative;margin-top:auto;max-width:440px;width:100%;background:
+  radial-gradient(circle at 50% 40%,#fdf8ec 0%,#f4e6c8 75%,#e8d3a8 100%);
+  border:3px solid var(--gold);border-radius:6px;padding:34px 26px 28px;text-align:center;
+  box-shadow:0 0 0 6px var(--wine),0 0 0 8px var(--gold),0 20px 60px #000a;
+  animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.letter::before{content:"";position:absolute;inset:8px;border:1px solid var(--wine);border-radius:3px;pointer-events:none}
+.corner{position:absolute;color:var(--wine);font-size:26px;line-height:1}
+.corner.tl{top:12px;left:14px}.corner.tr{top:12px;right:14px;transform:scaleX(-1)}
+.corner.bl{bottom:12px;left:14px;transform:scaleY(-1)}.corner.br{bottom:12px;right:14px;transform:scale(-1)}
+.seal{width:74px;height:74px;margin:-4px auto 10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#b23a4a,#6e1f2b 60%,#4a121b);
+  border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;
+  color:var(--gold-lt);font-size:36px;box-shadow:0 4px 12px #0006,inset 0 2px 6px #fff3}
+.letter .to{font-size:19px;font-weight:700;color:var(--wine);line-height:1.35;margin:4px 0 0}
+.orn{color:var(--gold);font-size:20px;letter-spacing:10px;margin:14px 0}
+.orn::before,.orn::after{content:"";display:inline-block;width:56px;height:1px;background:var(--gold);vertical-align:middle;margin:0 6px}
+.letter .body{font-size:17px;line-height:1.55;color:var(--ink);margin:0}
+.letter .body em{color:var(--wine);font-weight:700;font-style:normal}
+.sign{margin-top:20px;text-align:right;font-style:italic;color:var(--wine-dk);font-size:16px;line-height:1.4}
+.sign b{display:block;font-size:20px;color:var(--wine)}
+.fade{opacity:0;animation:fadein .9s ease forwards}
+@keyframes fadein{to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+.enter{position:relative;margin:26px 0 auto;background:linear-gradient(#8c2a38,#6e1f2b);color:var(--paper);border:2px solid var(--gold);
+  border-radius:30px;padding:14px 34px;font-size:18px;font-weight:700;letter-spacing:1px;box-shadow:0 4px 0 #2e0b11,0 0 24px #e6cd9455;
+  animation:fadein .9s ease 2.6s forwards,glow 2.4s ease-in-out 3.5s infinite;opacity:0}
+.enter:active{transform:translateY(3px)}
+@keyframes glow{50%{box-shadow:0 4px 0 #2e0b11,0 0 36px #e6cd94aa}}
+@media (max-height:720px){
+  .letter{padding:24px 20px 20px}.seal{width:58px;height:58px;font-size:28px;margin-bottom:6px}
+  .letter .to{font-size:17px}.letter .body{font-size:15.5px;line-height:1.45}.orn{margin:8px 0}
+  .sign{margin-top:12px}.enter{margin-top:18px;padding:12px 28px}
+}
+.about h3{color:var(--wine);font-size:16px;margin:14px 0 4px}
+.about p,.about li{font-size:15px;line-height:1.45;margin:0 0 6px}
+.about ul{padding-left:20px;margin:0}
+
 </style>
 </head>
 <body>
 
 <!-- МЕНЮ -->
-<section class="screen on" id="menu">
+<section class="screen on" id="intro">
+  <div class="rays"></div>
+  <div class="letter">
+    <span class="corner tl">❦</span><span class="corner tr">❦</span><span class="corner bl">❦</span><span class="corner br">❦</span>
+    <div class="seal">♛</div>
+    <p class="to fade" style="animation-delay:.6s">Человеку, который привык принимать серьёзные решения.</p>
+    <div class="orn fade" style="animation-delay:1s">✦</div>
+    <p class="body fade" style="animation-delay:1.3s">На этот раз в твоих руках <em>судьбы империй</em>.</p>
+    <p class="body fade" style="animation-delay:1.8s;margin-top:10px">Хорошая новость: за последствия отвечают исторические личности.</p>
+    <div class="sign fade" style="animation-delay:2.2s">С любовью и уважением,<b>твоя крестница</b></div>
+  </div>
+  <button class="enter" onclick="enterGame()">Вступить в правление</button>
+</section>
+
+<section class="screen" id="menu">
   <div class="logo">
     <div class="crown">♛</div>
     <h1>Вершители<br>истории</h1>
@@ -209,7 +267,11 @@ function renderMenu(){
       <div><b>${m.name}</b><small>${m.desc}</small></div>
       ${b!=null ? `<div class="best">рекорд<br><b>${b}</b></div>` : ''}</button>`;
   }).join('') + `<button class="mbtn" onclick="openColl()"><div class="ic">📜</div>
-      <div><b>Летопись</b><small>Угаданные решения: ${known} из ${C.length}</small></div></button>`;
+      <div><b>Летопись</b><small>Угаданные решения: ${known} из ${C.length}</small></div></button>
+    <button class="mbtn" onclick="openAbout()"><div class="ic">?</div>
+      <div><b>Об игре</b><small>Правила, очки, звания и посвящение</small></div></button>
+    <button class="mbtn" onclick="exitApp()"><div class="ic">⎋</div>
+      <div><b>Выход</b><small>Сложить полномочия до следующего раза</small></div></button>`;
   $('snd').textContent = save.sound ? '🔊 Звук включён' : '🔇 Звук выключен';
 }
 $('snd').onclick = () => { save.sound = !save.sound; persist(); renderMenu(); };
@@ -355,6 +417,34 @@ function quitGame(){
 function askYes(){ $('ask').classList.remove('on'); show('menu'); }
 function askNo(){ $('ask').classList.remove('on'); }
 $('quit').onclick = quitGame;
+
+/* ---- посвящение, «Об игре», выход ---- */
+function enterGame(){ tone([[392,.12],[523,.12],[659,.12],[784,.35]]); show('menu'); }
+function openAbout(){
+  $('mbody').innerHTML = `<div class="cap"><b>ОБ ИГРЕ</b><small>ВЕРШИТЕЛИ ИСТОРИИ</small></div><div class="about">
+    <p>Тридцать поворотных моментов — от Невской битвы до Карибского кризиса. В каждом ты оказываешься на месте того, кто принимал решение.</p>
+    <h3>Как играть</h3>
+    <ul><li>Прочитай исторический экскурс и выбери ход: А, Б или В.</li>
+      <li>Карта перевернётся и покажет, как было на самом деле, к чему это привело, и комментарий из XXI века.</li></ul>
+    <h3>Очки</h3>
+    <ul><li>100 очков, если твой ход совпал с историей.</li>
+      <li>+25 за каждую следующую карту в серии без ошибок 🔥</li>
+      <li>Угаданные решения попадают в «Летопись», их можно перечитать.</li></ul>
+    <h3>Звания</h3>
+    <ul><li>до 30% — Летописный зевака</li><li>от 30% — Советник при дворе</li>
+      <li>от 55% — Государственный муж</li><li>от 80% — Вершитель истории ★★★</li></ul>
+    <h3>Режимы</h3>
+    <p>Быстрая партия (10 случайных карт), Русь и Россия (1–20), Мировая история (21–30), вся летопись (30).</p>
+    <p style="color:var(--muted);font-size:13px;margin-top:12px">Версия 1.2. Карты, тексты и иллюстрации — из набора «Вершители истории. 30 решений, изменивших мир».</p>
+    </div>
+    <button class="next" onclick="closeModal();show('intro')">Прочитать посвящение</button>
+    <button class="next" style="background:var(--card);color:var(--wine)" onclick="closeModal()">Закрыть</button>`;
+  $('modal').classList.add('on'); $('modal').querySelector('.face').scrollTop = 0;
+}
+function exitApp(){
+  if (window.Android && Android.exit) Android.exit();
+  else { show('intro'); }
+}
 
 renderMenu();
 </script>
