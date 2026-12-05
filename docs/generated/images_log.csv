@@ -201,64 +201,30 @@ id,time,kind,model,quality,size,status,file,refs,tokens,input_tokens,output_toke
 Я-01~ВНУК,2026-11-18T17:52:04,snagfix,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/snag_v5_Я-01~ВНУК.jpg,snag-v3,5632,,
 Я-01~ДОЧЬ,2026-11-18T18:52:54,snagfix,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/snag_v5_Я-01~ДОЧЬ.jpg,snag-v3,5632,,
 Я-01~ДОЧЬ,2026-11-18T18:59:37,snagfix,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/snag_v5_Я-01~ДОЧЬ.jpg,snag-v3,3928,,
-Ф-01,2026-11-28T04:21:14,scene,gpt-image-2,medium,1536x1024,ok,game/img/Ф-01.jpg,,1690,318,1372
-Ф-02,2026-11-28T04:21:46,scene,gpt-image-2,medium,1536x1024,ok,game/img/Ф-02.jpg,,1698,326,1372
-Ф-03,2026-11-28T04:22:16,scene,gpt-image-2,medium,1536x1024,ok,game/img/Ф-03.jpg,sonka age 63,3302,1930,1372
-Ф-04,2026-11-28T04:22:49,scene,gpt-image-2,medium,1536x1024,ok,game/img/Ф-04.jpg,father age 34;the white hand-shaped snag,4916,3544,1372
-Ф-05,2026-11-28T04:23:20,scene,gpt-image-2,medium,1536x1024,ok,game/img/Ф-05.jpg,,1695,323,1372
-Ф-06,2026-11-28T04:23:49,scene,gpt-image-2,medium,1536x1024,ok,game/img/Ф-06.jpg,,1710,338,1372
-Ф-07,2026-11-28T04:24:17,scene,gpt-image-2,medium,1536x1024,ok,game/img/Ф-07.jpg,,1705,333,1372
-Ф-08,2026-11-28T04:24:45,scene,gpt-image-2,medium,1536x1024,ok,game/img/Ф-08.jpg,,1725,353,1372
-Ф-09,2026-11-28T04:25:13,scene,gpt-image-2,medium,1536x1024,ok,game/img/Ф-09.jpg,,1697,325,1372
-Ф-10,2026-11-28T04:25:42,scene,gpt-image-2,medium,1536x1024,ok,game/img/Ф-10.jpg,,1694,322,1372
-Ф-11,2026-11-28T04:26:11,scene,gpt-image-2,medium,1536x1024,ok,game/img/Ф-11.jpg,the white hand-shaped snag,3307,1935,1372
-Ф-12,2026-11-28T04:26:36,scene,gpt-image-2,medium,1536x1024,ok,game/img/Ф-12.jpg,,1717,345,1372
-Ф-13,2026-11-28T04:27:04,scene,gpt-image-2,medium,1536x1024,ok,game/img/Ф-13.jpg,,1713,341,1372
-⊣К-01,2026-11-28T04:28:06,scene,gpt-image-2,medium,1536x1024,error: HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.,game/img/⊣К-01.jpg,,,,
-⊣К-01,2026-11-29T11:20:54,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-01.jpg,,1745,373,1372
-⊣К-02,2026-11-29T11:21:26,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-02.jpg,,1695,323,1372
-⊣К-03,2026-11-29T11:22:02,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-03.jpg,,1704,332,1372
-⊣К-04,2026-11-29T11:22:33,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-04.jpg,,1730,358,1372
-⊣К-06,2026-11-29T11:23:03,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-06.jpg,,1730,358,1372
-⊣К-07,2026-11-29T11:23:34,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-07.jpg,,1724,352,1372
-⊣К-08,2026-11-29T11:24:03,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-08.jpg,,1722,350,1372
-⊣К-10,2026-11-29T11:24:31,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-10.jpg,,1738,366,1372
-⊣К-11,2026-11-29T11:25:00,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-11.jpg,,1736,364,1372
-⊣К-12,2026-11-29T11:25:30,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-12.jpg,,1776,404,1372
-⊣К-13,2026-11-29T11:26:05,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-13.jpg,,1713,341,1372
-⊣К-14,2026-11-29T11:26:37,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-14.jpg,,1699,327,1372
-⊣К-15,2026-11-29T11:27:05,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-15.jpg,,1695,323,1372
-П1-01,2026-11-29T11:27:33,scene,gpt-image-2,medium,1536x1024,ok,game/img/П1-01.jpg,,1730,358,1372
-П1-02,2026-11-29T11:28:04,scene,gpt-image-2,medium,1536x1024,ok,game/img/П1-02.jpg,,1716,344,1372
-П1-03,2026-11-29T11:28:32,scene,gpt-image-2,medium,1536x1024,ok,game/img/П1-03.jpg,,1724,352,1372
-П2-01,2026-11-29T11:29:06,scene,gpt-image-2,medium,1536x1024,ok,game/img/П2-01.jpg,,1710,338,1372
-П3-01,2026-11-29T11:29:45,scene,gpt-image-2,medium,1536x1024,ok,game/img/П3-01.jpg,,1691,319,1372
-В7-09п,2026-11-29T11:30:17,scene,gpt-image-2,medium,1536x1024,ok,game/img/В7-09п.jpg,,1710,338,1372
-В7-09р,2026-11-29T11:30:51,scene,gpt-image-2,medium,1536x1024,ok,game/img/В7-09р.jpg,,1710,338,1372
-П1-01,2026-11-29T11:32:26,scene,gpt-image-2,medium,1536x1024,ok,game/img/П1-01.jpg,,1763,391,1372
-П1-02,2026-11-29T11:32:57,scene,gpt-image-2,medium,1536x1024,ok,game/img/П1-02.jpg,,1747,375,1372
-П2-01,2026-11-29T11:33:26,scene,gpt-image-2,medium,1536x1024,ok,game/img/П2-01.jpg,,1721,349,1372
-⊣К-01,2026-11-29T11:48:31,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-01.jpg,,1831,459,1372
-⊣К-04,2026-11-29T11:49:04,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-04.jpg,,1816,444,1372
-⊣К-07,2026-11-29T11:49:35,scene,gpt-image-2,medium,1536x1024,"error: HTTP 400: Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID req_d7172a2a29ca400e9dfdbe0d70068e10. safety_violations=[self-harm].",game/img/⊣К-07.jpg,,,,
-⊣К-08,2026-11-29T11:50:01,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-08.jpg,,1808,436,1372
-⊣К-10,2026-11-29T11:50:32,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-10.jpg,,1824,452,1372
-⊣К-11,2026-11-29T11:51:04,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-11.jpg,,1822,450,1372
-⊣К-12,2026-11-29T11:51:34,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-12.jpg,,1862,490,1372
-⊣К-14,2026-11-29T11:52:08,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-14.jpg,,1785,413,1372
-П1-01,2026-11-29T11:52:41,scene,gpt-image-2,medium,1536x1024,ok,game/img/П1-01.jpg,,1849,477,1372
-П1-02,2026-11-29T11:53:14,scene,gpt-image-2,medium,1536x1024,ok,game/img/П1-02.jpg,,1833,461,1372
-П1-01,2026-11-29T11:54:23,scene,gpt-image-2,medium,1536x1024,ok,game/img/П1-01.jpg,,1875,503,1372
-⊣К-07,2026-11-29T11:54:54,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-07.jpg,,1836,464,1372
-⊣К-01,2026-11-29T11:55:25,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-01.jpg,,1857,485,1372
-⊣К-04,2026-11-29T12:03:10,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-04.jpg,,1717,345,1372
-⊣К-07,2026-11-29T12:03:34,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-07.jpg,,1728,356,1372
-⊣К-08,2026-11-29T12:04:17,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-08.jpg,,1720,348,1372
-⊣К-10,2026-11-29T12:04:47,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-10.jpg,,1762,390,1372
-⊣К-11,2026-11-29T12:05:18,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-11.jpg,,1751,379,1372
-⊣К-12,2026-11-29T12:05:48,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-12.jpg,,1789,417,1372
-⊣К-14,2026-11-29T12:06:24,scene,gpt-image-2,medium,1536x1024,ok,game/img/⊣К-14.jpg,,1715,343,1372
-П1-02,2026-11-29T12:06:56,scene,gpt-image-2,medium,1536x1024,ok,game/img/П1-02.jpg,,1744,372,1372
-Я-02,2026-11-29T12:55:11,scene,gpt-image-2,medium,1536x1024,ok,game/img/Я-02.jpg,nika age 7;the white hand-shaped snag,4993,3621,1372
-Я-02,2026-11-29T14:08:14,scene,gpt-image-2,medium,1536x1024,ok,game/img/Я-02.jpg,nika age 7;the white hand-shaped snag,5023,3651,1372
-Я-02,2026-11-29T14:09:14,scene,gpt-image-2,medium,1536x1024,ok,game/img/Я-02.jpg,nika age 7;the white hand-shaped snag,5042,3670,1372
+Я-01~ОДИН,2026-11-18T19:16:01,snagfix,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/snag_v5_Я-01~ОДИН.jpg,snag-v3,5632,,
+Я-01~ОДИН,2026-11-18T19:22:51,snagfix,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/snag_v5_Я-01~ОДИН.jpg,snag-v3,2333,,
+Я-01~ПРИБОРЫ,2026-11-18T19:26:31,snagfix,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/snag_v5_Я-01~ПРИБОРЫ.jpg,snag-v3,2379,,
+Я-01~СНИЗУ,2026-11-18T19:39:24,snagfix,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/snag_v5_Я-01~СНИЗУ.jpg,snag-v3,3909,,
+В3-13,2026-11-18T19:44:35,snagfix,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/snag_v5_В3-13.jpg,snag-v3,5715,,
+Ф-04,2026-11-18T20:50:22,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-04.jpg,finals,6189,,
+Ф-04,2026-11-18T20:51:50,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-04_bw.jpg,finals,6210,,
+Ф-11,2026-11-18T21:02:44,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-11.jpg,finals,4555,,
+Ф-01,2026-11-18T21:09:15,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-01.jpg,finals,4574,,
+Ф-02,2026-11-18T21:32:24,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-02.jpg,finals,1336,,
+Ф-02,2026-11-18T21:47:45,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1b_F-02.jpg,finals,1478,,
+Ф-03,2026-11-18T21:58:44,final,gpt-image-2.6-sunburst,medium,1536x1024,fail: 'Ф-03',,finals,,,
+Ф-03,2026-11-18T22:01:11,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-03.jpg,finals,3010,,
+Ф-03,2026-11-18T22:30:47,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-03.jpg,finals,3130,,
+Ф-05,2026-11-18T22:38:16,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-05.jpg,finals,1402,,
+Ф-05,2026-11-19T06:50:09,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-05.jpg,finals,1451,,
+Ф-06,2026-11-19T06:53:52,final,gpt-image-2.6-sunburst,medium,1536x1024,fail: 'Ф-06',,finals,,,
+Ф-06,2026-11-19T06:55:54,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-06.jpg,finals,1375,,
+Ф-06,2026-11-19T07:19:43,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v2_F-06.jpg,finals,1399,,
+Ф-07,2026-11-19T07:23:40,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-07.jpg,finals,1394,,
+Ф-08,2026-11-19T07:30:57,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-08.jpg,finals,1391,,
+Ф-09,2026-11-19T08:37:11,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-09.jpg,finals,1362,,
+Ф-10,2026-11-19T08:56:34,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-10.jpg,finals,2978,,
+Ф-10,2026-11-19T09:07:11,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-10.jpg,finals,3055,,
+Ф-10,2026-11-19T09:09:19,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-10.jpg,finals,3059,,
+Ф-10,2026-11-19T09:19:14,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-10.jpg,finals,3141,,
+Ф-10,2026-11-19T09:29:18,final,gpt-image-2.6-sunburst,medium,1536x1024,ok,game/img/style-test/fn_v1_F-10.jpg,finals,3031,,
