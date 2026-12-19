@@ -325,6 +325,7 @@
       '<p>Much of what seemed ordinary in childhood looks quite different in memory over the years.</p>' +
       '<p>That is how I wanted to keep this world in the game: familiar, a little forgotten, with all its yards, streets and people.</p>' +
       '<p class="cr-end">Thank you for getting to know this story.</p>' +
+      '<p class="cr-hand">Synchronize watches.</p>' +
       '<p class="cr-kick mono">© 2026 Basker</p>'
   };
 
