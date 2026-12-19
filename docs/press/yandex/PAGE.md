@@ -85,3 +85,8 @@ Progress is saved automatically.
 ```
 A text adventure about quantum immortality. Siberia, 1996–2061: live a life where every choice changes your fate and death sends you back to the decision.
 ```
+
+## Картинки для страницы
+- Иконка: `icon-512.png` (512×512).
+- Скриншоты: `screens/` — `h_*` горизонтальные 1920×1080, `v_*` вертикальные 1080×1920, `_ru_`/`_en_` по языкам; 1 меню, 2–4 сцены, 5 смерть.
+- Обложка 800×470: пока нет (ключ OpenAI просрочен).
