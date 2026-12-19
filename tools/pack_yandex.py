@@ -15,6 +15,7 @@ import pack_itch as P  # noqa: E402
 
 P.OUT = os.path.join(P.ROOT, "dist", "yandex")
 P.ZIP = os.path.join(P.ROOT, "dist", "tot-kto-ostalsya-yandex.zip")
+P.BROWSER_LANG = False  # язык задаёт SDK Яндекса
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 GF = "https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
@@ -39,9 +40,9 @@ YANDEX_JS = r"""(function () {
       window.ysdk = ysdk;
       var want = "ru";
       try { want = RU[ysdk.environment.i18n.lang] ? "ru" : "en"; } catch (e) {}
-      var user = null, stored = null;
-      try { user = localStorage.getItem("qqlang_user"); stored = localStorage.getItem("qqlang"); } catch (e) {}
-      if (!user && !/[?&]lang=/.test(location.search) && (stored || "ru") !== want && (window.QQ_LANG || "ru") !== want) {
+      var user = null;
+      try { user = localStorage.getItem("qqlang_user"); } catch (e) {}
+      if (!user && !/[?&]lang=/.test(location.search) && (window.QQ_LANG || "ru") !== want) {
         try { localStorage.setItem("qqlang", want); } catch (e) {}
         location.replace(location.pathname + (location.search ? location.search + "&" : "?") + "lang=" + want + location.hash);
         return;

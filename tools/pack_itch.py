@@ -14,6 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G = os.path.join(ROOT, "game")
 OUT = os.path.join(ROOT, "dist", "itch")
 ZIP = os.path.join(ROOT, "dist", "tot-kto-ostalsya-itch.zip")
+BROWSER_LANG = True  # itch: без выбора игрока — язык браузера (английский в приоритете); Яндекс выключает, там язык из SDK
 TERSER = ["npx", "--yes", "terser@5.31.0"]
 
 
@@ -84,6 +85,9 @@ def main():
         ("Пресеты грузятся… (game/dev.js; собери: python3 tools/build.py)", "Пресеты грузятся…"),
         ("Нет game/dev.js. Собери: <code>python3 tools/build.py</code>.", "Недоступно."),
     ])
+    # язык: без ?lang и без сохранённого выбора — по языку браузера (ru/be/uk/kk/uz → русский, иначе английский)
+    if BROWSER_LANG: sub(os.path.join(OUT, "index.html"), [('window.QQ_LANG = l === "en" ? "en" : "ru";',
+        'if (!l) { var nl = (navigator.languages && navigator.languages[0]) || navigator.language || ""; l = /^(ru|be|uk|kk|uz)/i.test(nl) ? "ru" : "en"; }\n  window.QQ_LANG = l === "en" ? "en" : "ru";')])
     cp("dev.js")  # режим автора (вход по коду «регент»): прыжок в сцену и справка по статам — автор, 19.12
     strip_css(cp("style.css"))
     for f in os.listdir(os.path.join(G, "fonts")):
