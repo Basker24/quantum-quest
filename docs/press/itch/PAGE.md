@@ -1,6 +1,6 @@
 # Страница itch.io — что куда вставлять
 
-Сборка: `bash tools/pack_itch.sh` → `dist/tot-kto-ostalsya-itch.zip` (около 42 МБ, index.html в корне, музыка, картинки, шрифты, DLC).
+Сборка: `python3 tools/pack_itch.py` → `dist/tot-kto-ostalsya-itch.zip` (около 92 МБ, index.html в корне: игра, DLC-1, музыка, картинки, шрифты; без режима автора и черновиков).
 Картинки страницы — в этой папке: `cover-630x500.png` (обложка), `01-menu.png` … `06-journal.png` (скриншоты 1280×800), `background.jpg` (фон страницы), `../../../game/img/promo_menu_two_times.jpg` («Два времени» — баннер/скриншот).
 
 ## Поля «Create new project»
