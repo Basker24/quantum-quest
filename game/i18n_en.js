@@ -108,7 +108,7 @@
     "Моя жизнь: схема всех развилок": "My Life: a map of every fork", "убрать": "clear", "смерть": "death", "Смерть, которой ещё не было.": "A death that hasn't happened yet.",
     "тупик": "dead end", "Этот финал ещё скрыт.": "This ending is still hidden.", "Ещё не прожито.": "Not lived yet.", "Закрыть": "Close", "одна жизнь": "one life",
     "откроется, когда пройдёшь жизнь горноспасателя до конца": "opens once you've lived the mine rescuer's life to the end",
-    "откроется в режиме автора: 90 % финалов или код «регент»": "opens in author mode: 90% of endings or the code \"choirmaster\"",
+    "в разработке": "in development",
     "Начать заново?": "Start over?", "нажми ещё раз: эта жизнь оборвётся, Хор и «Моя жизнь» останутся": "tap again: this life will end, the Choir and My Life will stay",
     "Начать одну жизнь?": "Start One Life?",
     "Браузер не даёт прочитать сохранения.": "The browser won't let the game read saves.", "Сохранять пока нечего: ни одной жизни ещё не прожито.": "Nothing to save yet: no life has been lived.",
@@ -221,15 +221,15 @@
       '<div class="ask-btns"><button id="ask-yes" class="choice main-cta"><span class="cta-l">Allow</span></button><button id="ask-no" class="choice main-cta ghost-choice"><span class="cta-l">Not now</span></button></div>',
     "#intro .intro-wrap": '<div class="islide" data-k="0">' +
       '<p class="mono kicker">Princeton · 1957</p>' +
-      '<p class="ilead">Hugh Everett is a twenty-six-year-old graduate student, and he asks a question physicists have been brushing aside for thirty years.</p>' +
-      '<p>Quantum mechanics says that while nobody is looking at a particle, it is in every possible state at once. The textbooks added a rule to this: when you observe it, everything extra disappears and one outcome is left. Where that rule comes from, nobody could explain.</p>' +
-      '<p>Everett simply threw it out. Then nothing disappears. At every such event the world splits into branches, and in each branch there is an observer who is sure there was only one outcome. You branch too. You just don\'t notice.</p>' +
-      '<p>Niels Bohr rejected the idea, and Everett left physics. But his "many-worlds interpretation" outlived him, and today it is one of the leading accounts of how the world works.</p>' +
+      '<p class="ilead">In the spring of 1957, twenty-six-year-old Hugh Everett came to Princeton to defend his dissertation. By then he was already working for the Pentagon.</p>' +
+      '<p>Quantum mechanics was thirty years old, and experiment kept confirming it. It had one awkward spot. Until a particle is measured, the equation keeps it in several states at once, and after the measurement only one is left in the answer. The equation doesn\'t explain this. In textbooks the rule sits as a separate item, with no derivation.</p>' +
+      '<p>Everett proposed crossing that item out. Then no outcome goes anywhere, and at every measurement the world splits into branches. In each branch sits a physicist who writes down his result and is sure there was only one. The whole world branches, people included, and from inside a branch you can\'t see it.</p>' +
+      '<p>In 1959 Everett took leave and went to Copenhagen to see Niels Bohr. The conversation, as he later put it, was "doomed from the beginning." He never went back to physics. He calculated the consequences of nuclear war for the military, then started his own firm with the same clients. Meanwhile Bryce DeWitt picked up his idea and in 1970 named it the "many-worlds interpretation." Everett died of a heart attack in 1982, at fifty-one. He asked for his ashes to be thrown out with the trash, and a few years later his wife did exactly that.</p>' +
       '<p class="mono kicker ikick2">Quantum immortality</p>' +
-      '<p class="ilead">If Everett is right, death has a strange loophole.</p>' +
-      '<p>Imagine an experiment that kills you with a probability of one in two. The world splits. In one branch you are gone, and there is nobody left to notice. In the other you are alive and see that you survived. Repeat the experiment ten times. For everyone else you are almost certainly dead. From the inside, you always end up where you made it.</p>' +
-      '<p>Hans Moravec and Max Tegmark discussed this thought experiment. Tegmark himself explained why it most likely doesn\'t work in real life: people don\'t die with a click, they die gradually. So don\'t try it on yourself.</p>' +
-      '<p class="ilead">In this game, it works.</p></div>',
+      '<p class="ilead">If Everett is right, death has a loophole.</p>' +
+      '<p>The thought experiment goes like this. A man sits in front of a gun that measures the spin of a particle every time the trigger is pulled. One result means a shot, the other a dry click. The odds are even, and with every pull the world splits. In the branch with the shot the man is gone, and he has nothing left to notice it with. In the branch with the click he sits there and pulls again. After ten pulls an outside observer will almost certainly see a corpse: only one in a thousand gets that lucky. The shooter himself remembers ten clicks in a row.</p>' +
+      '<p>The first to write about it, in the late 1980s, included the roboticist Hans Moravec. The gun with the spin was the physicist Max Tegmark\'s idea, in 1997. He also warned that it won\'t work on people: a person usually dies gradually, and there is no clean fork between alive and dead. Don\'t test it on yourself.</p>' +
+      '<p class="ilead">In the summer of 1996, in Kemerovo, a seven-year-old boy dives into Black Backwater on the Tom River and doesn\'t come up.</p></div>',
     ".title-head h1": TITLE_HTML,
     "#title .warn": '<summary><span class="age mono">16+</span> Heavy themes: death, suicide, war. If you\'re struggling, <button class="link" id="warn-help">helplines</button>. <span class="warn-more">more</span></summary>' +
       '<p>The game contains death, including the death of a child, suicidal thoughts, mental illness and refusing treatment, gambling with a deadly outcome, mine disasters, and a fictional war. If you\'re having a hard time right now, the "About &amp; help" section lists phone numbers where someone will answer.</p>',

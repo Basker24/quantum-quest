@@ -2444,12 +2444,13 @@
   };
   let newArmed = null;
   // ---------- разблокировки (решение автора 14.11): DLC — пройти горноспасательскую жизнь до конца,
-  // письмо деда — 60 % финалов; режим автора — 90 % финалов, код «регент» или ?dev
+  // письмо деда — 10 финалов (автор, 19.12); DLC-2 закрыт («в разработке»); режим автора — 90 % финалов (код «регент» или ?dev — служебные, в интерфейсе не упоминаются)
   const ENDS = () => Object.keys(G.scenes).filter((id) => G.scenes[id].stage === "final");
   const endsDone = () => ENDS().filter((id) => meta.visited[id]).length;
   const need = (p) => Math.ceil(ENDS().length * p);
   function dlcUnlocked() { return !!(meta.unlock && meta.unlock.dlc); }
-  function loreUnlocked() { return endsDone() >= need(0.6) || !!(meta.unlock && meta.unlock.lore); }
+  const LORE_N = () => Math.min(10, ENDS().length);
+  function loreUnlocked() { return endsDone() >= LORE_N() || !!(meta.unlock && meta.unlock.lore); }
   function devUnlocked() { return endsDone() >= need(0.9) || !!(meta.unlock && meta.unlock.dev); } // 90 % финалов (или код «регент»)
   function lockItem(btn, open, cond) { // пункт виден всегда; закрытый — с условием открытия и не нажимается
     if (!btn) return;
@@ -2460,9 +2461,9 @@
     const done = endsDone(), all = ENDS().length;
     const fin = (n) => (n % 10 === 1 && n % 100 !== 11 ? "финал" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "финала" : "финалов");
     lockItem($("#btn-dlc"), devOn || dlcUnlocked(), "откроется, когда пройдёшь жизнь горноспасателя до конца");
-    lockItem($("#btn-dlc2"), devOn, "откроется в режиме автора: 90 % финалов или код «регент»");
-    lockItem($("#btn-lore2"), devOn || loreUnlocked(), `откроется, когда увидишь ${need(0.6)} ${fin(need(0.6))} из ${all} (сейчас ${done})`);
-    const ml = $("#m-lore"); if (ml) ml.textContent = loreUnlocked() ? "" : `${done}/${need(0.6)}`;
+    lockItem($("#btn-dlc2"), false, "в разработке"); // автор, 19.12: DLC-2 пока закрыт для всех, пункт — для информации
+    lockItem($("#btn-lore2"), devOn || loreUnlocked(), `откроется, когда увидишь ${LORE_N()} ${fin(LORE_N())} из ${all} (сейчас ${done})`);
+    const ml = $("#m-lore"); if (ml) ml.textContent = loreUnlocked() ? "" : `${done}/${LORE_N()}`;
     const db = $("#btn-dev");
     if (db) { // кнопка видна всегда: до 90 % финалов закрыта с условием, после — обычный переключатель
       const ok = devOn || devUnlocked(); db.hidden = false; db.disabled = !ok;
