@@ -656,3 +656,8 @@ Claude в новой сессии:
 - DLC-1: шрифты Google лежат в архиве (`obyasnenie/fonts/`), SDK подключён и там.
 - Проверено: e2e / e2e_life (Ф-01) / e2e_en на сборке без SDK — ошибок JS нет; с поддельным SDK: en → перезагрузка на английский, ru → без перезагрузки, ручной выбор держится, DLC-шрифты локальные.
 - Обложку с API нарисовать нельзя: ключ OpenAI в этом окружении просрочен.
+
+### 19.12 — itch, Яндекс-видео, RuStore
+- itch: страница https://basker24.itch.io/theonewhostayed опубликована; живая сборка проверена (жизнь до Ф-01, EN без кириллицы). В сборке itch язык по браузеру (английский в приоритете), у Яндекса — только из SDK (`BROWSER_LANG` в pack_itch.py).
+- Яндекс: видео геймплея RU/EN, 8 рекламных роликов (`docs/press/yandex/promo/`, рендер `tools/promo/render.js`). Модерация новых игр у Яндекса закрыта — ждём.
+- RuStore: Android-приложение `android/` (пакет ru.basker24.theonewhostayed, WebView, офлайн), `tools/pack_rustore.py`, шпаргалка `docs/press/rustore/PAGE.md`. Движок: `window.QQ_BACK` (системное «Назад»), `window.QQ_SUSPEND` + `QQM.suspend` (пауза при сворачивании). APK 1.0 собран и подписан; ключ и пароли у автора (не в репозитории). На живом телефоне не проверено.
