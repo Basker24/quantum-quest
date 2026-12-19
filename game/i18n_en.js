@@ -292,20 +292,40 @@
       '<p>The voices, the gift and the rewinds in the game are fiction. In real life, don\'t stop taking medication without a doctor.</p>' +
       '<p>All characters, mines, organizations, Orpheus, Second Chance, the Wager, and all events after 2026 are fictional. Any resemblance to real people, companies or states is coincidental.</p>' +
       '<p id="privacy-note" class="tiny">The game doesn\'t ask for a name, an email or registration. Progress is stored only in your browser and in a file you save yourself. Statistics are turned on only if you allow them. Then the game sends our server (Supabase) a random number with no name or email, plus markers: which deaths, endings and choices you\'ve had, and which scene you\'re in now. That\'s where shared numbers like "312 of 1,840 players got this death" come from. Yandex Metrica receives anonymized visit data: a cookie ID, IP address, device and browser type, and which chapters and endings are open. This helps me see where players give up. Other players\' shared numbers are visible without permission. You can turn this off with the "analytics" button in the menu or by clearing the site\'s data.</p>',
-    "#credits .cr-in": '<p class="cr-kick mono">28.07.2061 · 04:12 · Kemerovo</p><h1 class="cr-title"><span>The One</span><br>Who Stayed</h1>' +
-      '<p class="cr-sub">A text game about quantum immortality</p>' +
-      '<h3>Idea</h3><p>Andrei Samokhin drowns at seven and survives.<br>He inherited quantum immortality<br>from his physicist grandfather<br>by way of his coal-miner father.<br>One life splits into nine roads.</p>' +
-      '<h3>Author</h3><p class="cr-name">Basker</p><p>The idea, the world, the plot and the characters are his.<br>So are the canon and every decision.</p>' +
-      '<h3>Text</h3><p>Basker wrote the script and the prose with an AI co-author.<br>He read every single scene<br>and left no mistake uncorrected.</p>' +
-      '<h3>English version</h3><p>Adapted from the Russian with an AI translator<br>and reviewed by an AI critic, scene by scene.</p>' +
-      '<h3>Engine</h3><p>My Life, Paths and the Choir Notebook<br>run on an engine built by an AI assistant.<br>The story checks are its work too.<br>The author gave it its tasks, point by point.</p>' +
-      '<h3>Illustrations</h3><p>The pictures were drawn by a neural network<br>from the author\'s descriptions.<br>He chose them by hand, one at a time.</p>' +
-      '<h3>Music</h3><p class="cr-name">Basker</p><p>The music grew out of three of his own tracks.<br>A neural network only rearranged them<br>for the hero\'s different lives.</p>' +
-      '<h3>Numbers</h3><p>The game has 163 scenes and 26 endings.<br>You can die in it 79 different ways.<br>No dice. Everything is "if, then, else."</p>' +
-      '<h3>Physics</h3><p>Hugh Everett: the many-worlds interpretation, 1957.<br>Hans Moravec and Max Tegmark described<br>quantum suicide and its flip side, immortality.</p><p class="cr-small">The physics here is fiction.<br>The scientists are not responsible for this story.</p>' +
-      '<h3>Fonts</h3><p class="cr-small">PT Serif and PT Mono by ParaType.<br>Marck Script by Denis Masharov.<br>SIL Open Font License.</p>' +
-      '<h3>Fiction</h3><p class="cr-small">All characters, mines and organizations are invented,<br>as are the events after 2026.<br>Only the Tom is real, and the spoil heaps,<br>and the smell in the stairwell when Dad came home from his shift.</p>' +
-      '<p class="cr-end">Thank you for reading to this line.</p><p class="cr-hand">Synchronize watches.</p><p class="cr-kick mono">© 2026 Basker</p>'
+    "#credits .cr-in": '<p class="cr-kick mono">28.07.2061 · 04:12 · Kemerovo</p>' +
+      '<h1 class="cr-title"><span>The One</span><br>Who Stayed</h1>' +
+      '<p class="cr-sub">A text game about quantum immortality.</p>' +
+      '<h3>Idea</h3>' +
+      '<p>At seven, Andrei Samokhin drowned. But he stayed alive.</p>' +
+      '<p>A gift he inherited from his physicist grandfather by way of his coal-miner father let him live several different lives. With every return, not only his fate changed but also the world he lived in.</p>' +
+      '<h3>Author</h3>' +
+      '<p class="cr-name">Basker</p>' +
+      '<p>The idea, the game world, the plot and the characters are the author\'s work. Every story decision and the final edit of the game belong to the author.</p>' +
+      '<h3>English version</h3>' +
+      '<p>Adapted from the Russian with an AI translator and reviewed scene by scene.</p>' +
+      '<h3>Game engine</h3>' +
+      '<p>The game engine was built with an AI assistant to the author\'s technical specifications.</p>' +
+      '<p>It runs "My Life," "Roads" and "The Choir\'s Notebook," the transitions between lives, saving the hero\'s state, and checking the story\'s connections.</p>' +
+      '<h3>Illustrations</h3>' +
+      '<p>The illustrations were made with neural networks from the author\'s descriptions. The images were selected by hand and matched to each scene with its content and the game\'s overall visual style in mind.</p>' +
+      '<h3>Music</h3>' +
+      '<p class="cr-name">Basker</p>' +
+      '<p>The soundtrack is built on three original compositions by the author.</p>' +
+      '<p>From them, variations were made with a neural network for the hero\'s different lives, events and moods.</p>' +
+      '<h3>Scientific basis</h3>' +
+      '<p>The game is based on the many-worlds interpretation of quantum mechanics, proposed by Hugh Everett in 1957, and the quantum immortality hypothesis discussed by Hans Moravec and Max Tegmark.</p>' +
+      '<p>These ideas were the starting point for the game\'s world. Everything that happens to Andrei Samokhin is fiction.</p>' +
+      '<h3>From the author</h3>' +
+      '<p class="cr-small">All characters and the names of mines and organizations are fictional. Events taking place after 2026 are fiction as well.</p>' +
+      '<p>But Kemerovo, the Tom River and the spoil heaps are real.</p>' +
+      '<p>And so is that childhood, when all of this was still our world.</p>' +
+      '<p>When in summer we went out to play first thing in the morning and came home when the streetlights came on. When everyone in the yard had their own bike, their own construction site, and their own secret place the grown-ups weren\'t supposed to know about.</p>' +
+      '<p>When we waited for our father to come home from work and recognized his footsteps on the landing. When he finally came in, and you could drop everything, because now the whole family was together.</p>' +
+      '<p>When cartoons were on TV, the grown-ups talked about something grown-up in the kitchen, and a whole summer lay ahead.</p>' +
+      '<p>Much of what seemed ordinary in childhood looks quite different in memory over the years.</p>' +
+      '<p>That is how I wanted to keep this world in the game: familiar, a little forgotten, with all its yards, streets and people.</p>' +
+      '<p class="cr-end">Thank you for getting to know this story.</p>' +
+      '<p class="cr-kick mono">© 2026 Basker</p>'
   };
 
   // ---------- проход по DOM
