@@ -113,6 +113,9 @@ def main():
     for f in os.listdir(os.path.join(G, "obyasnenie")):
         if f.endswith(".jpg"):
             cp(os.path.join("obyasnenie", f))
+
+
+def pack():
     # архив: имена в UTF-8 (кириллица в именах кадров)
     if os.path.exists(ZIP):
         os.remove(ZIP)
@@ -134,4 +137,5 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
+    pack()

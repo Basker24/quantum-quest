@@ -1043,7 +1043,7 @@
       y = wrap(d.mourner, W / 2, y, W - 260, 46, `34px ${serif}`, "#c9c2b5");
     }
     g.font = `44px ${serif}`; g.fillStyle = "#e9e4da"; g.fillText(TT(C.title || "Тот, кто остался"), W / 2, H - 190);
-    g.font = `26px ${mono}`; g.fillStyle = "#6f8aa0"; g.fillText((C.share_url || "").replace(/^https?:\/\//, ""), W / 2, H - 95);
+    g.font = `26px ${mono}`; g.fillStyle = "#6f8aa0"; if (!window.QQ_YANDEX) g.fillText((C.share_url || "").replace(/^https?:\/\//, ""), W / 2, H - 95); // Яндекс Игры: внешних ссылок нет
     return cv;
   }
   if (DEBUG) window.__tombPng = (id) => tombCanvas(G.deaths[id]).toDataURL("image/png"); // для проверки карточки
@@ -1055,10 +1055,11 @@
     cv.toBlob(async (blob) => {
       const file = blob && new File([blob], "nadgrobie.png", { type: "image/png" });
       try {
-        if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text, url }); return; }
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share(window.QQ_YANDEX ? { files: [file], text } : { files: [file], text, url }); return; }
       } catch (e) { if (e && e.name === "AbortError") return; }
       // запасной путь: картинку сохранить, ссылку отправить
       const href = blob ? URL.createObjectURL(blob) : cv.toDataURL("image/png");
+      if (window.QQ_YANDEX) { box.innerHTML = `<span class="mono share-row"><a class="link" href="${href}" download="nadgrobie.png">сохранить картинку</a></span>`; box.querySelector("a").addEventListener("click", (e) => e.stopPropagation()); return; }
       box.innerHTML = `<span class="mono share-row">
         <a class="link" href="${href}" download="nadgrobie.png">сохранить картинку</a> ·
         <a class="link" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">Telegram</a> ·
