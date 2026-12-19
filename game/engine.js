@@ -1383,13 +1383,14 @@
   }
 
   // ---------- итог: сколько открыто
+  const TOT = (n, all) => (devOn || n >= all ? all : "??"); // автор, 19.12: общее число видно, только когда найдено всё
   function progressLine() {
     const ids = Object.keys(G.scenes);
     const ends = ids.filter((id) => G.scenes[id].stage === "final");
     const seenS = ids.filter((id) => meta.visited[id]).length;
     const seenE = ends.filter((id) => meta.visited[id]).length;
     const deaths = Object.keys(G.deaths), seenD = deaths.filter((id) => meta.journal[id]).length;
-    return `Открыто сцен: ${seenS} из ${ids.length} · финалов: ${seenE} из ${ends.length} · смертей: ${seenD} из ${deaths.length}`;
+    return `Открыто сцен: ${seenS} из ${TOT(seenS, ids.length)} · финалов: ${seenE} из ${TOT(seenE, ends.length)} · смертей: ${seenD} из ${TOT(seenD, deaths.length)}`;
   }
 
   // ---------- путеводитель: три ступени подсказок к каждому финалу
@@ -1446,12 +1447,15 @@
       if (!fold && lvl < max) h += `<button class="choice ghost-choice gmore">${labels[lvl]}</button>`;
       if (lvl >= 1) h += `<button class="choice ghost-choice gfold">${fold ? "Развернуть" : "Свернуть"}</button>`;
       if (!fold && lvl >= max) h += `<button class="choice ghost-choice gflow">Показать в «Моей жизни»</button>`;
+      if (lvl >= 1) h += `<button class="choice ghost-choice greset">Убрать подсказки</button>`; // автор, 19.12: вернуть карточку к исходному виду
       h += `</div>`;
       card.innerHTML = h;
       const more = card.querySelector(".gmore");
       if (more) more.onclick = () => { meta.guide[fid] = lvl + 1; saveMeta(); renderGuide(); };
       const fb = card.querySelector(".gfold");
       if (fb) fb.onclick = () => { meta.guideFold[fid] = !fold; saveMeta(); renderGuide(); };
+      const rs = card.querySelector(".greset");
+      if (rs) rs.onclick = () => { meta.guide[fid] = 0; meta.guideFold[fid] = false; saveMeta(); renderGuide(); };
       const fl = card.querySelector(".gflow");
       if (fl) fl.onclick = () => { guideOn = fid; guideCut = going ? cut : null; openPanel("#flow"); };
       list.append(card);
@@ -1480,7 +1484,7 @@
     }).join("");
     const total = Object.keys(G.deaths).length, seenN = Object.keys(meta.journal || {}).length;
     box.innerHTML = `<h3 class="memo-h">Что я знаю</h3><div class="clues">${rows}</div>
-      <p class="dim tiny mono">Хор знает ${seenN} смертей из ${total} · стихий ${kindsSeen().size} из ${C.stihii.length} · прожито жизней ${branchesLived().size} из 9</p>`;
+      <p class="dim tiny mono">Хор знает ${seenN} смертей из ${TOT(seenN, total)} · стихий ${kindsSeen().size} из ${TOT(kindsSeen().size, C.stihii.length)} · прожито жизней ${branchesLived().size} из ${TOT(branchesLived().size, 9)}</p>`;
   }
 
   function renderPanels() {
@@ -1953,7 +1957,7 @@
     $("#flow-canvas").innerHTML = `<svg width="${L.width * flowZoom}" height="${L.height * flowZoom}" viewBox="0 0 ${L.width} ${L.height}" role="img" aria-label="Моя жизнь: схема всех развилок">${defs}${nb ? `<rect class="nb-grid" width="${L.width}" height="${L.height}" fill="url(#nbgrid)"/><line class="nb-margin" x1="${L.AX - 2}" x2="${L.AX - 2}" y1="0" y2="${L.height}"/>` : ""}<g class="lanes">${lanes}</g><g class="axis">${axis}</g><g class="marks">${marks}</g><g class="edges">${edges}</g><g class="deaths">${deaths}</g><g class="nodes">${nodes}</g></svg>${fog ? fogHtml(L, fog, defs) : ""}`;
     flowSize = { w: L.width, h: L.height };
     const lanesOpen = LANES.filter(([l]) => laneOpen[l]).length;
-    $("#flow-count").textContent = `${progressLine()} · развилок: ${opened} из ${total} · дорожек открыто: ${lanesOpen} из ${LANES.length}`;
+    $("#flow-count").textContent = `${progressLine()} · развилок: ${opened} из ${TOT(opened, total)} · дорожек открыто: ${lanesOpen} из ${TOT(lanesOpen, LANES.length)}`;
     const fg = $("#flow-guide");
     fg.hidden = !gp;
     if (gp) { fg.innerHTML = `Подсвечен путь к «${esc(gp.title)}». <button class="link" id="btn-guide-off">убрать</button>`; $("#btn-guide-off").onclick = () => { guideOn = null; guideCut = null; renderFlow(); }; }
@@ -2423,14 +2427,14 @@
   }
   function devApply() {
     document.body.classList.toggle("dev", devOn);
-    const b = $("#btn-dev"); b.textContent = devOn ? "режим автора: вкл" : "режим автора: выкл"; b.setAttribute("aria-pressed", String(devOn));
+    const b = $("#btn-dev"); b.textContent = "выключить режим автора"; b.hidden = !devOn; b.setAttribute("aria-pressed", String(devOn));
     $("#dev-menu").hidden = !devOn;
     $("#btn-dev-bar").hidden = !devOn;
     applyLocks();
     if (devOn) { devLoad(); window.QQDEV = { jump: devJump, load: devLoad }; }
   }
   function devTitle() { devApply(); }
-  $("#btn-dev").onclick = () => { if (!devOn && !devUnlocked()) return; devOn = !devOn; store.set(DEVKEY, devOn); devApply(); buzz(10); };
+  $("#btn-dev").onclick = () => { if (!devOn) return; devOn = false; store.set(DEVKEY, devOn); devApply(); buzz(10); showTitle(); };
   for (const [btn, panel] of [["#btn-devjump", "#devjump"], ["#btn-devstate", "#devstate"], ["#btn-devstats", "#devstats"], ["#btn-devplayers", "#devplayers"], ["#btn-dev-bar", "#devstate"], ["#dv-to-jump", "#devjump"], ["#dv-to-stats", "#devstats"], ["#dv-to-state", "#devstate"]])
     $(btn).onclick = () => { if ($(btn).classList.contains("locked")) return; openPanel(panel); };
   $("#devjump-q").oninput = () => { jumpPick = null; renderDevJump(); };
@@ -2444,14 +2448,14 @@
   };
   let newArmed = null;
   // ---------- разблокировки (решение автора 14.11): DLC — пройти горноспасательскую жизнь до конца,
-  // письмо деда — 10 финалов (автор, 19.12); DLC-2 закрыт («в разработке»); режим автора — 90 % финалов (код «регент» или ?dev — служебные, в интерфейсе не упоминаются)
+  // письмо деда — 10 финалов (автор, 19.12); DLC-2 закрыт («в разработке»); режим автора — только код «регент» или ?dev ( — служебные, в интерфейсе не упоминаются)
   const ENDS = () => Object.keys(G.scenes).filter((id) => G.scenes[id].stage === "final");
   const endsDone = () => ENDS().filter((id) => meta.visited[id]).length;
   const need = (p) => Math.ceil(ENDS().length * p);
   function dlcUnlocked() { return !!(meta.unlock && meta.unlock.dlc); }
   const LORE_N = () => Math.min(10, ENDS().length);
   function loreUnlocked() { return endsDone() >= LORE_N() || !!(meta.unlock && meta.unlock.lore); }
-  function devUnlocked() { return endsDone() >= need(0.9) || !!(meta.unlock && meta.unlock.dev); } // 90 % финалов (или код «регент»)
+  function devUnlocked() { return !!(meta.unlock && meta.unlock.dev); } // только код «регент» (автор, 19.12)
   function lockItem(btn, open, cond) { // пункт виден всегда; закрытый — с условием открытия и не нажимается
     if (!btn) return;
     btn.classList.toggle("locked", !open); btn.setAttribute("aria-disabled", String(!open));
@@ -2462,13 +2466,10 @@
     const fin = (n) => (n % 10 === 1 && n % 100 !== 11 ? "финал" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "финала" : "финалов");
     lockItem($("#btn-dlc"), devOn || dlcUnlocked(), "откроется, когда пройдёшь жизнь горноспасателя до конца");
     lockItem($("#btn-dlc2"), false, "в разработке"); // автор, 19.12: DLC-2 пока закрыт для всех, пункт — для информации
-    lockItem($("#btn-lore2"), devOn || loreUnlocked(), `откроется, когда увидишь ${LORE_N()} ${fin(LORE_N())} из ${all} (сейчас ${done})`);
+    lockItem($("#btn-lore2"), devOn || loreUnlocked(), `откроется, когда увидишь ${LORE_N()} ${fin(LORE_N())} из ${TOT(done, all)} (сейчас ${done})`);
     const ml = $("#m-lore"); if (ml) ml.textContent = loreUnlocked() ? "" : `${done}/${LORE_N()}`;
     const db = $("#btn-dev");
-    if (db) { // кнопка видна всегда: до 90 % финалов закрыта с условием, после — обычный переключатель
-      const ok = devOn || devUnlocked(); db.hidden = false; db.disabled = !ok;
-      if (!ok) db.textContent = `🔒 режим автора: ${need(0.9)} ${fin(need(0.9))} из ${all}`;
-    }
+    if (db) { db.hidden = !devOn; db.disabled = false; } // автор, 19.12: кнопка только после кода «регент» и только на выключение
     const hs = document.querySelector('.hs[data-btn="btn-dlc"]'); if (hs) hs.hidden = false;
   }
   // DLC открывается, если финал/тупик достигнут в жизни горноспасателя (F_В105 = ВГСЧ)
@@ -2484,8 +2485,8 @@
     const seenE = ends.filter((id) => meta.visited[id]).length, seenD = deaths.filter((id) => meta.journal[id]).length;
     const lives = meta.lives || 0;
     $("#title-line").textContent = lives
-      ? `прожито жизней: ${lives} · финалов ${seenE} из ${ends.length} · смертей ${seenD} из ${deaths.length}`
-      : `впереди: ${ends.length} финалов · ${deaths.length} смертей · ${ids.length} сцен`;
+      ? `прожито жизней: ${lives} · финалов ${seenE} из ${TOT(seenE, ends.length)} · смертей ${seenD} из ${TOT(seenD, deaths.length)}`
+      : `впереди: ${TOT(0, ends.length)} финалов · ${TOT(0, deaths.length)} смертей · ${TOT(0, ids.length)} сцен`;
     const live = savedLife();
     const cb = $("#btn-continue"), nb = $("#btn-new");
     $("#btn-one").hidden = !meta.visited["Ф-04"]; // «Одна жизнь» — после того, как хоть раз дошёл до Ф-04
@@ -2499,8 +2500,8 @@
     }
     const jn = Object.keys(meta.journal || {}).length + (meta.root ? 1 : 0);
     $("#m-journal").textContent = jn ? `${jn} ${jn % 10 === 1 && jn % 100 !== 11 ? "строка" : jn % 10 >= 2 && jn % 10 <= 4 && (jn % 100 < 12 || jn % 100 > 14) ? "строки" : "строк"}` : "пусто";
-    $("#m-flow").textContent = `${ids.filter((id) => meta.visited[id]).length}/${ids.length}`;
-    $("#m-guide").textContent = `${seenE}/${ends.length}`;
+    { const vs = ids.filter((id) => meta.visited[id]).length; $("#m-flow").textContent = `${vs}/${TOT(vs, ids.length)}`; }
+    $("#m-guide").textContent = `${seenE}/${TOT(seenE, ends.length)}`;
     soundBtn();
     devTitle();
     renderStillItems(); syncStill();
@@ -2800,8 +2801,8 @@
   function itemCaption(fid) {
     if (!itemOpen(fid)) return "ещё не прожито";
     const all = itemGroup(fid), n = all.filter((id) => meta.visited[id]).length;
-    if (fid === "⊣") return `${ITEM_NAME[fid]} · тупики: ${n} из ${all.length}`;
-    if (all.length > 1) return `${ITEM_NAME[fid]} · финалы: ${n} из ${all.length}`;
+    if (fid === "⊣") return `${ITEM_NAME[fid]} · тупики: ${n} из ${TOT(n, all.length)}`;
+    if (all.length > 1) return `${ITEM_NAME[fid]} · финалы: ${n} из ${TOT(n, all.length)}`;
     const q = window.QQ_LANG === "en" ? ["“", "”"] : ["«", "»"];
     return `${ITEM_NAME[fid]} · ${q[0]}${(G.scenes[fid] && G.scenes[fid].title) || fid}${q[1]}`;
   }
