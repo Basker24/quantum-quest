@@ -241,32 +241,51 @@
     ".title-head h1": TITLE_HTML,
     "#title .warn": '<summary><span class="age mono">16+</span> Heavy themes: death, suicide, war. If you\'re struggling, <button class="link" id="warn-help">helplines</button>. <span class="warn-more">more</span></summary>' +
       '<p>The game contains death, including the death of a child, suicidal thoughts, mental illness and refusing treatment, gambling with a deadly outcome, mine disasters, and a fictional war. If you\'re having a hard time right now, the "About &amp; help" section lists phone numbers where someone will answer.</p>',
-    "#howto .znanie": '<p class="mono kicker">Science and fiction</p><h2>What this game is about</h2>' +
-      '<p class="lead">Andrei Samokhin was born in Kemerovo, in the Kuzbass coal country of Siberia, in 1989. In the summer of 1996 he drowned in Black Backwater on the Tom River, and four minutes and twelve seconds later he was breathing again. Since then he has died more often than it seems, and every time he stays alive. The game explains this with one real idea from physics and one invented one.</p>' +
+    "#howto .znanie": '<p class="mono kicker">Science and fiction</p>' +
+      '<h2>What this game is about</h2>' +
+      '<p class="lead">Andrei was born in Kemerovo in 1989. In the summer of 1996 he drowned in Black Backwater on the Tom River. Four minutes and twelve seconds later he was breathing again.</p>' +
+      '<p>Since then a great deal in his life has changed, including his very idea of what death is.</p>' +
+      '<p>The game is built on two ideas: the many-worlds interpretation of quantum mechanics and the hypothesis of quantum immortality.</p>' +
       '<p class="tiny"><button id="btn-intro-again" class="link">reread the introduction</button></p>' +
-      '<h3>Hugh Everett and many worlds</h3>' +
-      '<p>Quantum mechanics has an awkward spot. While nobody measures a particle, the equations describe it as a mixture of all its possible states at once: it is here and there. But when it is measured, we always see one outcome. How does the mixture turn into one result? Niels Bohr\'s Copenhagen school answered: on observation, the wave function "collapses." Why, and at what moment, nobody explained. The rule was simply attached to the theory.</p>' +
-      '<p>In 1957 Hugh Everett, a twenty-six-year-old graduate student at Princeton, proposed throwing that rule out and trusting the equations all the way. Then nothing collapses. The measuring device, the lab and the physicist himself obey quantum mechanics too, and they also end up in the mixture: in one part of it the device read "left" and the physicist sees that, in another it read "right" and another physicist sees that. Both parts go on living and never meet again. To each version of the observer, it seems there was one outcome, and a random one.</p>' +
-      '<p>Everett\'s adviser, John Wheeler, valued the idea but made him rewrite his dissertation more cautiously so as not to anger Bohr. It didn\'t help: in 1959 Everett went to Copenhagen, and Bohr and his students rejected the idea. Everett left science, spent years modeling nuclear war scenarios for the Pentagon, and died in 1982, at fifty-one. The physicist Bryce DeWitt picked up his idea. In the 1970s he named it the "many-worlds interpretation," and it became famous. Today it is one of the main versions of what quantum mechanics really says. Many physicists accept it, many don\'t, and so far no experiment can tell who is right.</p>' +
+      '<h3>Hugh Everett and the many-worlds interpretation</h3>' +
+      '<p>In 1957 a young American physicist, Hugh Everett, proposed his own answer to one of the fundamental questions of quantum mechanics.</p>' +
+      '<p>According to quantum theory, a particle can be in several states at once. Yet when we measure it, we always get only one result. In the traditional interpretation the other possibilities vanish: the so-called collapse of the wave function takes place.</p>' +
+      '<p>Everett suggested that there is no collapse at all. Every possible result comes true, but each in its own branch of the universe.</p>' +
+      '<p>In one branch the experiment ends with one result, in another with another. And in each of them there is an observer who sees only the result he got himself.</p>' +
+      '<p>A curious thing follows from this idea: if the universe really works this way, then somewhere there are other versions of each of us. People who once made a different choice, met different people, and lived completely different lives.</p>' +
+      '<p>Today this concept is known as the many-worlds interpretation of quantum mechanics. It remains one of the most debated interpretations of quantum theory.</p>' +
       '<figure class="diagram"><svg viewBox="0 0 320 170" role="img" aria-label="Diagram: a life branches; there is no observer in the branches where he dies, so he always ends up in a living branch">' +
       '<g fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 85 H90" class="d-live"/><path d="M90 85 C120 85 120 40 150 40" class="d-dead"/><path d="M90 85 C120 85 120 125 150 125" class="d-live"/><path d="M150 125 C180 125 180 95 210 95" class="d-live"/><path d="M150 125 C180 125 180 155 210 155" class="d-dead"/><path d="M210 95 C240 95 240 70 270 70" class="d-dead"/><path d="M210 95 C240 95 240 115 300 115" class="d-live"/></g>' +
       '<g class="d-cross" font-size="16" text-anchor="middle"><text x="158" y="45">✝</text><text x="218" y="160">✝</text><text x="278" y="75">✝</text></g><circle cx="20" cy="85" r="4" class="d-dot"/><circle cx="300" cy="115" r="4" class="d-dot"/>' +
       '<text x="20" y="108" class="d-label" text-anchor="middle">1996</text><text x="300" y="138" class="d-label" text-anchor="middle">2061</text></svg>' +
       '<figcaption>Every fork splits the world. Where I died, I\'m no longer there, and nobody is left to notice. That\'s why, from the inside, I always end up in a living branch.</figcaption></figure>' +
       '<h3>Quantum immortality</h3>' +
-      '<p>Everett\'s idea leads to a grim loophole. It is called quantum suicide and quantum immortality; in the 1980s and 1990s the roboticist Hans Moravec and the physicist Max Tegmark discussed it. Imagine an experiment with a fifty percent chance of killing you. In one branch you\'re gone, and you have nothing left to notice it with. In the other you\'re alive and see that you survived. Repeat it again and again, and from the inside you will always end up where you\'re alive. For everyone else, you almost certainly died long ago.</p>' +
-      '<h3>Why you shouldn\'t test it on yourself</h3>' +
-      '<p>Tegmark himself found where the theory breaks. Death is almost never an instant click: a person fades gradually, and there is no clean fork between "alive" and "dead." And the brain is warm and wet; quantum effects die out in it within trillionths of a second. So in our world there is most likely no quantum immortality. In the game, there is.</p>' +
+      '<p>Another hypothesis grew out of the many-worlds interpretation: quantum immortality. In the late twentieth century it was discussed by scientists such as Hans Moravec and Max Tegmark.</p>' +
+      '<p>Imagine an event after which a person may either die or stay alive.</p>' +
+      '<p>If the many-worlds interpretation is right, both outcomes come true in different branches of the universe. In one the person dies. In the other he survives.</p>' +
+      '<p>To the people around him he may be dead. But from his own point of view, his existence goes on in the branch where he stayed alive.</p>' +
+      '<p>If such a situation happens again and again, each time he will find himself among the survivors.</p>' +
+      '<p>This is a thought experiment, not a proven law of physics. But Andrei\'s story begins with exactly this assumption.</p>' +
       '<h3>Where the science ends</h3>' +
-      '<p>Andrei has something in his head that other people don\'t: a little island where quantum effects don\'t die out. Where it came from, you\'ll find out yourself; that\'s part of the story. Because of it, Andrei\'s decisions truly split the world, and when one of his versions dies, its memory flows into the one that survived. This is fiction. It is inspired by the controversial hypothesis of Roger Penrose and Stuart Hameroff about quantum processes in neurons.</p>' +
-      '<h3>How it works in the game</h3><ul class="rules">' +
-      '<li><b>Death doesn\'t end the game.</b> You live through it and wake up at the point of choice, remembering everything.</li>' +
-      '<li><b>The rewind.</b> How far back you can go depends on how strong the gift is. At first, only one step. Sometimes the real mistake was made earlier, and you still have to reach it.</li>' +
-      '<li><b>The Choir.</b> The notebook of deaths: everyone you were who never came back. The Choir remembers them in later lives too, and sometimes that opens new roads.</li>' +
-      '<li><b>The Drift.</b> If you bend fate to suit yourself too often, the world starts changing in small ways. Watch the details.</li>' +
-      '<li><b>No chance.</b> Everything that happens follows from your decisions and from who you\'ve become.</li>' +
-      '<li><b>No numbers.</b> The "Me" screen has only words: who you\'ve become, not how many points you\'ve scored.</li>' +
-      '<li><b>My Life</b> is a map of every fork: what you\'ve lived is visible, the rest is in the fog.</li></ul>',
+      '<p>In the world of the game, quantum immortality really exists. But Andrei has a trait that other people don\'t.</p>' +
+      '<p>He can keep the memories of the life he has lived and carry his mind into neighboring branches of the universe. Sometimes into events that have already happened to him. Sometimes into a life he never lived.</p>' +
+      '<p>For everyone around him, things unfold naturally. They remember their own history, their own actions, and their own relationships with Andrei.</p>' +
+      '<p>But he remembers the other versions too.</p>' +
+      '<p>Gradually it turns out that his meddling doesn\'t go unnoticed. By changing his own fate, Andrei also changes the world he ends up in. The further he goes, the less that world resembles the one he once left.</p>' +
+      '<p>That is what the story of the game is built on.</p>' +
+      '<h3>How it works in the game</h3>' +
+      '<ul class="rules">' +
+      '<li><b>Death.</b> The hero\'s death doesn\'t end the game. His mind goes on in another branch of the universe, where he stayed alive, and he keeps the memories of what he lived through.</li>' +
+      '<li><b>Return.</b> Andrei can go back to events of his past. How far back he can reach depends on his state and the experience he has gathered. Not every mistake can be fixed right away.</li>' +
+      '<li><b>The Choir.</b> The shadows of those Andrei was in other lives. They keep the memory of his past and gradually become part of his inner world.</li>' +
+      '<li><b>Chance.</b> There is no chance. Events in the game depend on the hero\'s decisions, his actions, and the kind of person he has become. Every choice shapes the life that follows. Even the same choice can lead to different consequences in different lives.</li>' +
+      '<li><b>Growth.</b> Instead of the usual numerical stats, the game describes Andrei\'s inner state. In the "Me" section you can see how his personality changes under the weight of what he has lived through.</li>' +
+      '<li><b>And more.</b> The game has many other mechanics. Discovering them is up to the player.</li>' +
+      '</ul>' +
+      '<h3>A story to live through</h3>' +
+      '<p>This is the story of an ordinary man who was given the chance to live more than one life.</p>' +
+      '<p>He can fix mistakes, win back what was lost, change his own past. But with every new attempt it gets harder for him to tell which of his lives was the real one.</p>' +
+      '<p>And whether anything is left at all of the world where it all began.</p>',
     "#about": '<button class="close ghost">×</button><h2>About &amp; help</h2>' +
       '<p>This is a story about one ordinary life in which you can\'t die. Death in the game is neither a punishment nor advice. It is the memory of those who didn\'t come back, and of those who waited for them.</p>' +
       '<p>If you\'re feeling bad right now and want to talk to someone: <b>findahelpline.com</b> lists free, confidential helplines in most countries. In the US, call or text <b>988</b>. In the UK and Ireland, Samaritans: <b>116 123</b>. In Russia: <b>8-800-333-44-34</b> (adults) and <b>8-800-2000-122</b> (children and teens), both free. Emergency services: <b>112</b> (<b>911</b> in North America).</p>' +
