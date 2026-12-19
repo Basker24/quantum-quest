@@ -162,6 +162,14 @@ window.QQM = (function () {
   }
 
 
+  // приложение свёрнуто (Android) — пауза; вернулись — продолжить с того же места
+  let held = [];
+  function suspend(h) {
+    if (h) { held = [bg, stingerEl, chillEl].filter((a) => a && !a.paused); held.forEach((a) => a.pause()); return; }
+    if (!muted) held.forEach((a) => { const p = a.play(); if (p && p.catch) p.catch(() => {}); });
+    held = [];
+  }
+
   // первый клик/клавиша: браузер разрешил звук — дотянуть отклонённый трек
   function retry() {
     if (!blocked || muted || !bg) return;
@@ -171,6 +179,6 @@ window.QQM = (function () {
   }
   for (const ev of ["pointerdown", "keydown", "touchend"]) window.addEventListener(ev, retry, { capture: true, passive: true });
 
-  return { scene, screen, stinger, setMuted, trackFor, chill,
+  return { scene, screen, stinger, setMuted, trackFor, chill, suspend,
     debug: () => ({ file: current, paused: bg ? bg.paused : null, time: bg ? bg.currentTime : null, blocked, muted, lastScene }) };
 })();

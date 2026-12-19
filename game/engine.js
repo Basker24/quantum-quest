@@ -2854,5 +2854,17 @@
     $("#ask-yes").onclick = () => done(true);
     $("#ask-no").onclick = () => done(false);
   }
+  // приложение свёрнуто/развёрнуто (Android): звуки движка и музыка
+  window.QQ_SUSPEND = (h) => { snd.pause(h); if (window.QQM && QQM.suspend) QQM.suspend(h); };
+  // системная кнопка «Назад» (Android-приложение): true — игра обработала сама, false — свернуть приложение
+  window.QQ_BACK = () => {
+    const cur = document.body.dataset.screen || "", scr = document.getElementById(cur);
+    const cl = scr && [...scr.querySelectorAll(".close")].find((b) => !b.hidden && b.offsetParent !== null);
+    if (cl) { cl.click(); return true; }
+    if (cur === "credits") { closeCredits(); return true; }
+    if (cur === "scene" || cur === "chapter") { showTitle(); return true; }
+    if (cur === "death" || cur === "awake" || cur === "rewind") return true; // посреди смерти не выходим
+    return false;
+  };
   if (/[?&](debug|dev|nointro)\b/.test(location.search)) showTitle(); else askStats(showIntro);
 })();

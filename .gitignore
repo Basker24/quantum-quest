@@ -5,3 +5,12 @@ __pycache__/
 dist/
 docs/press/itch/*.zip
 node_modules/
+# Android: сборка и ключ подписи (ключ хранить у себя, в репозиторий не класть)
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/
+android/local.properties
+android/keystore.properties
+*.jks
+*.keystore

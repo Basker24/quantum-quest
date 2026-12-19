@@ -1,0 +1,45 @@
+plugins { id 'com.android.application' }
+
+// Подпись: ключ НЕ хранится в репозитории. Путь и пароли — в android/keystore.properties (в .gitignore).
+def ksFile = rootProject.file('keystore.properties')
+def ks = new Properties()
+if (ksFile.exists()) ks.load(new FileInputStream(ksFile))
+
+android {
+    namespace 'ru.basker24.theonewhostayed'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'ru.basker24.theonewhostayed'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile rootProject.file(ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ksFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // игра лежит в assets/www (собирает tools/pack_rustore.py); mp3/jpg не пережимать
+    androidResources { noCompress += ['mp3', 'jpg', 'png', 'woff2'] }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
