@@ -2,7 +2,8 @@
 """Чистая сборка для itch.io: dist/itch/ и dist/tot-kto-ostalsya-itch.zip (index.html в корне).
 
 Берётся только то, что нужно для запуска игры и DLC-1:
-- без dev.js (режим автора), play.html (страница артефакта), music.html, эталонов и проб стиля,
+- с dev.js: режим автора работает, вход только по коду «регент»;
+- без play.html (страница артефакта), music.html, эталонов и проб стиля,
   архивных кадров, черновиков музыки и DLC-2 (закрыт, «в разработке»);
 - из JS/CSS/HTML вырезаны комментарии (рабочие пометки), из страниц DLC — служебные хуки песочницы.
 Запуск: python3 tools/pack_itch.py   (нужен Node: комментарии JS снимает terser через npx).
@@ -73,17 +74,17 @@ def main():
         strip_js(cp(f))
     # графу не нужна подгрузка кадров с GitHub: всё лежит в архиве
     sub(os.path.join(OUT, "graph.js"), [(r'"?img_remote"?\s*:\s*"[^"]*"', 'img_remote:""')], regex=True)
-    # панели режима автора: без путей к рабочим инструментам (dev.js в сборку не входит)
+    # панели режима автора: без путей к рабочим инструментам
     sub(os.path.join(OUT, "index.html"), [
         (" Схема — <code>tools/stats_schema.sql</code>.", ""),
         (" Собирает <code>tools/build.py</code>.", ""),
         (" (<code>tools/dev_presets.py</code>)", ""),
     ])
     sub(os.path.join(OUT, "engine.js"), [
-        ("Пресеты грузятся… (game/dev.js; собери: python3 tools/build.py)", "Недоступно."),
+        ("Пресеты грузятся… (game/dev.js; собери: python3 tools/build.py)", "Пресеты грузятся…"),
         ("Нет game/dev.js. Собери: <code>python3 tools/build.py</code>.", "Недоступно."),
-        ('sc.src="dev.js";', ""),  # пресетов в сборке нет: загрузчик не дёргаем
     ])
+    cp("dev.js")  # режим автора (вход по коду «регент»): прыжок в сцену и справка по статам — автор, 19.12
     strip_css(cp("style.css"))
     for f in os.listdir(os.path.join(G, "fonts")):
         if f.endswith((".woff2", ".css", ".txt")):
@@ -127,7 +128,7 @@ def main():
         for f in fs:
             if f.endswith((".js", ".html", ".css")):
                 t = open(os.path.join(dp, f), encoding="utf-8").read()
-                bad += [(f, w) for w in ("tools/", "dev.js", "github", "claude") if w in t.lower()]
+                bad += [(f, w) for w in ("tools/", "github", "claude") if w in t.lower()]
     assert not bad, bad
     print("готово: %s — %d файлов, %.1f МБ" % (os.path.relpath(ZIP, ROOT), n, os.path.getsize(ZIP) / 1e6))
 
