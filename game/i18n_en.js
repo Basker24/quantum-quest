@@ -220,16 +220,22 @@
       '<p class="dim tiny">If you change your mind, the menu has an "analytics: on/off" button. Details are under "About &amp; help."</p>' +
       '<div class="ask-btns"><button id="ask-yes" class="choice main-cta"><span class="cta-l">Allow</span></button><button id="ask-no" class="choice main-cta ghost-choice"><span class="cta-l">Not now</span></button></div>',
     "#intro .intro-wrap": '<div class="islide" data-k="0">' +
-      '<p class="mono kicker">Princeton · 1957</p>' +
-      '<p class="ilead">In the spring of 1957, twenty-six-year-old Hugh Everett came to Princeton to defend his dissertation. By then he was already working for the Pentagon.</p>' +
-      '<p>Quantum mechanics was thirty years old, and experiment kept confirming it. It had one awkward spot. Until a particle is measured, the equation keeps it in several states at once, and after the measurement only one is left in the answer. The equation doesn\'t explain this. In textbooks the rule sits as a separate item, with no derivation.</p>' +
-      '<p>Everett proposed crossing that item out. Then no outcome goes anywhere, and at every measurement the world splits into branches. In each branch sits a physicist who writes down his result and is sure there was only one. The whole world branches, people included, and from inside a branch you can\'t see it.</p>' +
-      '<p>In 1959 Everett took leave and went to Copenhagen to see Niels Bohr. The conversation, as he later put it, was "doomed from the beginning." He never went back to physics. He calculated the consequences of nuclear war for the military, then started his own firm with the same clients. Meanwhile Bryce DeWitt picked up his idea and in 1970 named it the "many-worlds interpretation." Everett died of a heart attack in 1982, at fifty-one. He asked for his ashes to be thrown out with the trash, and a few years later his wife did exactly that.</p>' +
+      '<p class="mono kicker">Princeton, 1957</p>' +
+      '<p class="ilead">In 1957 a young physicist named Hugh Everett proposed an unusual explanation of how quantum mechanics works.</p>' +
+      '<p>According to quantum theory, a particle can be in several states at once. Yet when we measure it, we always get just one of the possible results. Why this happens, and what becomes of the other possibilities, physicists still can\'t say for certain.</p>' +
+      '<p>Everett suggested that the other possibilities don\'t disappear. Each of them plays out in its own branch of the universe. In one branch the particle ends up in one state, in another it ends up in another. And in each of these branches there is an observer for whom his own version of events is the one that happened.</p>' +
+      '<p>That is how the many-worlds interpretation of quantum mechanics was born.</p>' +
+      '<p>If the theory is true, then each of us exists in countless versions too. Somewhere we made a different decision, met different people, or lived a completely different life.</p>' +
       '<p class="mono kicker ikick2">Quantum immortality</p>' +
-      '<p class="ilead">If Everett is right, death has a loophole.</p>' +
-      '<p>The thought experiment goes like this. A man sits in front of a gun that measures the spin of a particle every time the trigger is pulled. One result means a shot, the other a dry click. The odds are even, and with every pull the world splits. In the branch with the shot the man is gone, and he has nothing left to notice it with. In the branch with the click he sits there and pulls again. After ten pulls an outside observer will almost certainly see a corpse: only one in a thousand gets that lucky. The shooter himself remembers ten clicks in a row.</p>' +
-      '<p>The first to write about it, in the late 1980s, included the roboticist Hans Moravec. The gun with the spin was the physicist Max Tegmark\'s idea, in 1997. He also warned that it won\'t work on people: a person usually dies gradually, and there is no clean fork between alive and dead. Don\'t test it on yourself.</p>' +
-      '<p class="ilead">In the summer of 1996, in Kemerovo, a seven-year-old boy dives into Black Backwater on the Tom River and doesn\'t come up.</p></div>',
+      '<p class="ilead">The many-worlds interpretation gave rise to another curious hypothesis: quantum immortality.</p>' +
+      '<p>Imagine that a chance event gives a person a fifty percent chance of survival. According to this hypothesis, in one branch of the universe he dies, and in another he stays alive.</p>' +
+      '<p>To the people around him, he may be dead. But he himself goes on experiencing the world in the branch where he survived.</p>' +
+      '<p>Follow this logic, and no matter how many times a person comes close to death, he will always find himself among the living.</p>' +
+      '<p>Of course, this is only a hypothesis. There is no scientific evidence for it.</p>' +
+      '<p>But imagine that one day it turned out to be true.</p>' +
+      '<p>What if, after dying, you opened your eyes and found that you were still alive? What if the world around you was familiar, the same people were beside you, but some events of your life had gone quite differently?</p>' +
+      '<p>And above all, what if you remembered both lives?</p>' +
+      '<p class="ilead">That is where our story begins.</p></div>',
     ".title-head h1": TITLE_HTML,
     "#title .warn": '<summary><span class="age mono">16+</span> Heavy themes: death, suicide, war. If you\'re struggling, <button class="link" id="warn-help">helplines</button>. <span class="warn-more">more</span></summary>' +
       '<p>The game contains death, including the death of a child, suicidal thoughts, mental illness and refusing treatment, gambling with a deadly outcome, mine disasters, and a fictional war. If you\'re having a hard time right now, the "About &amp; help" section lists phone numbers where someone will answer.</p>',
