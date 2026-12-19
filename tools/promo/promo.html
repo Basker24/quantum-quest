@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>promo</title>
+<link rel="stylesheet" href="../../game/fonts/fonts.css">
+<style>
+  html, body { margin: 0; background: #0d0d0f; overflow: hidden; }
+  #stage { position: relative; overflow: hidden; background: #0d0d0f; }
+  .shot { position: absolute; inset: 0; opacity: 0; }
+  .shot .img { position: absolute; inset: -4%; background-size: cover; background-repeat: no-repeat; will-change: transform; }
+  .shot .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,13,15,.15) 0%, rgba(13,13,15,0) 35%, rgba(13,13,15,.55) 62%, rgba(13,13,15,.92) 100%); }
+  .cap { position: absolute; left: 7%; right: 7%; bottom: 10%; color: #e9e4da; }
+  .kick { font-family: "PT Mono", monospace; color: #d9a441; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .55em; }
+  .main { font-family: "PT Serif", serif; line-height: 1.18; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+  .final { position: absolute; inset: 0; opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #e9e4da; }
+  .final .bg { position: absolute; inset: -4%; background-size: cover; background-position: center; opacity: .6; filter: saturate(.85); }
+  .final .veil { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(13,13,15,.55) 0%, rgba(13,13,15,.9) 80%); }
+  .final .in { position: relative; padding: 0 7%; }
+  .final .t { font-family: "PT Serif", serif; }
+  .final .s { font-family: "PT Mono", monospace; color: #8d877c; letter-spacing: .06em; margin-top: .8em; }
+  .final .h { font-family: "Marck Script", cursive; color: #d9a441; margin-top: 1.1em; }
+  .final .line { width: 18%; height: 1px; background: #d9a441; opacity: .6; margin: 1.2em auto 0; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// Сценарий приходит в window.CFG = { w, h, shots:[{img, kick, main, fx, fy, dur, z0, z1, dx}], final:{img, title, sub, hand, dur} }
+const X = (a, b, t) => a + (b - a) * t;
+const ease = (t) => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+let T = [];
+function build(C) {
+  const st = document.getElementById("stage");
+  st.style.width = C.w + "px"; st.style.height = C.h + "px";
+  const vert = C.h > C.w, u = Math.min(C.w, C.h) / 100;   // 1u = 1% короткой стороны
+  let t = 0; const XF = 0.5;
+  for (const s of C.shots) {
+    const el = document.createElement("div"); el.className = "shot";
+    el.innerHTML = `<div class="img" style="background-image:url('${s.img}');background-position:${(s.fx ?? .5) * 100}% ${(s.fy ?? .5) * 100}%"></div><div class="shade"></div>
+      <div class="cap"><div class="kick" style="font-size:${(vert ? 3.6 : 2.6) * u}px">${s.kick || ""}</div><div class="main" style="font-size:${(vert ? 7.4 : 6.2) * u}px">${s.main}</div></div>`;
+    st.appendChild(el);
+    T.push({ el, a: t, b: t + s.dur, s, kind: "shot" }); t += s.dur - XF;
+  }
+  const F = C.final, el = document.createElement("div"); el.className = "final";
+  el.innerHTML = `<div class="bg" style="background-image:url('${F.img}')"></div><div class="veil"></div><div class="in">
+    <div class="t" style="font-size:${(vert ? 11 : 10) * u}px">${F.title}</div><div class="line"></div>
+    <div class="s" style="font-size:${(vert ? 3.6 : 2.8) * u}px">${F.sub}</div>
+    <div class="h" style="font-size:${(vert ? 6.4 : 5) * u}px">${F.hand || ""}</div></div>`;
+  st.appendChild(el);
+  T.push({ el, a: t, b: t + F.dur, s: F, kind: "final" });
+  window.TOTAL = t + F.dur;
+}
+function setTime(t) {
+  const XF = 0.5;
+  for (const k of T) {
+    const local = t - k.a, len = k.b - k.a, p = local / len;
+    let op = 0;
+    if (local >= 0 && local <= len) op = Math.min(ease(local / XF), k.kind === "final" ? 1 : ease((len - local) / XF));
+    if (k.a === 0 && local < XF) op = ease(local / 0.35);           // первый кадр быстро из чёрного
+    k.el.style.opacity = op;
+    const img = k.el.querySelector(".img, .bg");
+    const z = X(k.s.z0 ?? 1.0, k.s.z1 ?? 1.08, ease(Math.max(0, Math.min(1, p))));
+    const dx = (k.s.dx ?? 0) * Math.max(0, Math.min(1, p));
+    img.style.transform = `translateX(${dx}%) scale(${z})`;
+    const cap = k.el.querySelector(".cap, .in");
+    const tp = ease((local - 0.25) / 0.6);
+    cap.style.opacity = tp; cap.style.transform = `translateY(${(1 - tp) * 18}px)`;
+  }
+  if (t > window.TOTAL - 0.5) document.getElementById("stage").style.opacity = ease((window.TOTAL - t) / 0.5);  // в чёрное в самом конце
+}
+window.start = (C) => { build(C); setTime(0); };
+</script>
+</body>
+</html>

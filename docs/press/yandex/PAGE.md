@@ -90,4 +90,6 @@ A text adventure about quantum immortality. Siberia, 1996–2061: live a life wh
 - Иконка: `icon-512.png` (512×512).
 - Скриншоты: `screens/` — `h_*` горизонтальные 1920×1080, `v_*` вертикальные 1080×1920, `_ru_`/`_en_` по языкам; 1 меню, 2–4 сцены, 5 смерть.
 - Видео геймплея: `gameplay_ru.mp4` — 1280×720, 27,8 с, H.264 + AAC, музыка меню (suno_z1_v1). Съёмка: `tools/press_video_rec.js`, монтаж ffmpeg (10 кусков).
+- Геймплей EN: `gameplay_en.mp4` (тот же сценарий и монтаж).
+- Рекламные ролики `promo/`: story_* (12,4 с) и features_* (13,9 с), h 1920×1080 / v 1080×1920, ru/en; картинки игры + титры шрифтами игры, музыка меню. Рендер: `node tools/promo/render.js` (покадрово, promo.html).
 - Обложка 800×470: пока нет (ключ OpenAI просрочен).
